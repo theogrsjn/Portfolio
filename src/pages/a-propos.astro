@@ -1,7 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
 import { site } from "../data/site";
-import { photos } from "../data/galerie";
 ---
 
 <Base title="À propos" description="Qui est Théo Grosjean : étudiant ingénieur en systèmes embarqués, fondateur de CoreXtension, ambassadeur FabLab.">
@@ -34,8 +33,7 @@ import { photos } from "../data/galerie";
       </p>
       <h2>En dehors de l'ingénierie</h2>
       <p>
-        La <strong>photographie</strong> : paysages, portraits et retouche.{photos.length > 0 && <> Une sélection est
-        visible sur la <a href="/photos/">page Photos</a>.</>} Je m'intéresse aussi à l'investissement en bourse et dans
+        La <strong>photographie</strong> : paysages, portraits et retouche. Je m'intéresse aussi à l'investissement en bourse et dans
         l'immobilier, sur le moyen et le long terme.
       </p>
       <div class="actions">

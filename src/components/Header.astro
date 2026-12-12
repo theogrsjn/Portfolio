@@ -1,6 +1,5 @@
 ---
-import { site } from "../data/site";
-import { menu } from "../data/nav";
+import { site, nav as menu } from "../data/site";
 
 const path = Astro.url.pathname;
 const isCurrent = (href: string) => path === href || path.startsWith(href);

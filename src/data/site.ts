@@ -26,7 +26,6 @@ export const nav = [
   { href: "/projets/", label: "Projets" },
   { href: "/parcours/", label: "Parcours" },
   { href: "/homelab/", label: "Homelab" },
-  { href: "/photos/", label: "Photos" },
   { href: "/a-propos/", label: "À propos" },
   { href: "/contact/", label: "Contact" },
 ];
