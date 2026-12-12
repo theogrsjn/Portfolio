@@ -18,7 +18,7 @@ download:
   href: /downloads/SentinelVision.exe
   label: Télécharger pour Windows
   size: 10,9 Mo
-  requirements: Windows 64 bits, connexion internet (l'analyse tourne sur mes serveurs)
+  requirements: Windows 64 bits, connexion internet au premier lancement pour télécharger le logiciel et les modèles
   sha256: 4cade7eadf5d8819ed5db4e1ceb596f57767ddec1ba59e903374ccec5d124281
 facts:
   - { value: "12 000+", label: "images ré-annotées par l'équipe" }
@@ -60,7 +60,7 @@ Le logiciel de démonstration, écrit en Python avec **PySide6**, analyse jusqu'
 
 ## Une version que l'on peut essayer
 
-Le logiciel est désormais distribué sous forme d'un **client léger pour Windows** (10,9 Mo) : l'interface tourne sur le PC, tandis que les modèles de détection, de suivi et de ré-identification s'exécutent sur **mes serveurs**, qui renvoient les résultats en temps réel. Plus besoin d'installer les modèles ni d'avoir une carte graphique pour l'essayer.
+Le logiciel est distribué sous forme d'un **exécutable Windows de seulement 10,9 Mo**. Au lancement, il télécharge le logiciel complet et les modèles de détection, de suivi et de ré-identification depuis **mes serveurs**. L'analyse des vidéos se fait ensuite **entièrement en local**, sur le PC de l'utilisateur.
 
 ## Les résultats
 
