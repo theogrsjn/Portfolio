@@ -1,12 +1,13 @@
 ---
 import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
-import ProjectFeature from "../components/ProjectFeature.astro";
-import { site, stats, domains, experience, education, atouts } from "../data/site";
+import ProjectMedia from "../components/ProjectMedia.astro";
+import StatusTag from "../components/StatusTag.astro";
+import { site, stats } from "../data/site";
 
 const all = await getCollection("projets");
-const featured = all.filter((p) => p.data.kind === "personnel").sort((a, b) => a.data.order - b.data.order);
-const study = all.filter((p) => p.data.kind === "etudes").sort((a, b) => a.data.order - b.data.order);
+const featured = all.filter((p) => p.data.featured).sort((a, b) => a.data.order - b.data.order);
+const others = all.length - featured.length;
 const revision = new Intl.DateTimeFormat("fr-FR", { month: "long", year: "numeric" }).format(new Date());
 ---
 
@@ -73,74 +74,26 @@ const revision = new Intl.DateTimeFormat("fr-FR", { month: "long", year: "numeri
 
   <section aria-labelledby="projets">
     <div class="section-head">
-      <h2 id="projets" class="display">Projets personnels</h2>
-      <a href="/projets/">Tous les projets</a>
+      <h2 id="projets" class="display">Projets phares</h2>
+      <a href="/projets/">Les {all.length} projets</a>
     </div>
-    <div class="features">
-      {featured.map((p) => <ProjectFeature project={p} />)}
-    </div>
-  </section>
-
-  <section aria-labelledby="etudes">
-    <div class="section-head">
-      <h2 id="etudes" class="display">Projets d'études</h2>
-      <p>{study.length} projets menés à l'ECE et à Hanyang, souvent en équipe.</p>
-    </div>
-    <ul class="study">
-      {study.map((p) => (
-        <li>
-          <a href={`/projets/${p.id}/`}>
-            <span class="s-title">{p.data.title}</span>
-            <span class="s-cat">{p.data.category}</span>
-          </a>
-        </li>
-      ))}
-    </ul>
-  </section>
-
-  <section aria-labelledby="domaines">
-    <div class="section-head">
-      <h2 id="domaines" class="display">Ce que je sais faire</h2>
-      <a href="/parcours/#competences">Toutes les compétences</a>
-    </div>
-    <dl class="domains">
-      {domains.map((d) => (
-        <div>
-          <dt>{d.title}</dt>
-          <dd>{d.text}</dd>
-        </div>
-      ))}
-    </dl>
-  </section>
-
-  <section aria-labelledby="parcours">
-    <div class="section-head">
-      <h2 id="parcours" class="display">Parcours</h2>
-      <a href="/parcours/">Le détail de chaque expérience</a>
-    </div>
-    <ol class="timeline">
-      {[...experience, ...education].map((e) => (
-        <li>
-          <span class="period">{e.period}</span>
-          <span class="org">{e.org}</span>
-          <span class="what">{e.title}</span>
-        </li>
-      ))}
-    </ol>
-  </section>
-
-  <section aria-labelledby="atouts">
-    <div class="section-head">
-      <h2 id="atouts" class="display">Ma façon de travailler</h2>
-    </div>
-    <div class="atouts">
-      {atouts.map((a) => (
-        <div>
-          <h3>{a.title}</h3>
-          <p>{a.text}</p>
-        </div>
+    <div class="picks">
+      {featured.map((p) => (
+        <article class="pick">
+          <ProjectMedia project={p} class="pick-media" widths={[480, 720, 960]} sizes="(min-width: 900px) 560px, 100vw" />
+          <div class="pick-meta">
+            <span class="label">{p.data.kind === "etudes" ? "Projet d'études" : "Projet personnel"}, {p.data.category.toLowerCase()}</span>
+            <StatusTag status={p.data.status} label={p.data.statusLabel} />
+          </div>
+          <h3 class="display"><a href={`/projets/${p.id}/`}>{p.data.title}</a></h3>
+          <p>{p.data.summary}</p>
+        </article>
       ))}
     </div>
+    <p class="more">
+      Et {others} autres projets : un rover autonome sous ROS 2, une caisse sur microcontrôleur PIC, un Fruit Ninja sur
+      FPGA… <a href="/projets/">Voir tous les projets</a>, ou <a href="/parcours/">mon parcours complet</a>.
+    </p>
   </section>
 
   <section class="cta" aria-labelledby="cta">
@@ -239,59 +192,18 @@ const revision = new Intl.DateTimeFormat("fr-FR", { month: "long", year: "numeri
   .figures dt { font-size: clamp(36px, 4vw, 52px); color: var(--blue); }
   .figures dd { margin: 8px 0 0; font-size: 15px; line-height: 1.5; color: var(--text); }
 
-  .features { display: flex; flex-direction: column; gap: clamp(40px, 5vw, 64px); }
-
-  /* Projets d'études : index compact */
-  .study {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    column-gap: 32px;
-    font-family: var(--font-display);
-  }
-  .study a {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 12px;
-    padding: 12px 0;
-    border-bottom: 1px solid var(--rule);
-    text-decoration: none;
-    color: var(--ink);
-  }
-  .s-title { font-weight: 600; font-size: 17px; }
-  .s-cat { font-size: 14px; color: var(--muted); text-align: right; }
-  .study a:hover .s-title { color: var(--blue); }
-
-  /* Domaines */
-  .domains {
-    margin: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
-    gap: 28px 40px;
-  }
-  .domains dt { font-family: var(--font-display); font-weight: 700; font-size: 20px; letter-spacing: -0.01em; }
-  .domains dd { margin: 4px 0 0; color: var(--text); }
-
-  /* Parcours */
-  .timeline { list-style: none; margin: 0; padding: 0; font-family: var(--font-display); }
-  .timeline li {
-    display: grid;
-    grid-template-columns: 220px minmax(0, 1fr) minmax(0, 1.4fr);
-    gap: 4px 24px;
-    padding: 13px 0;
-    border-bottom: 1px solid var(--rule);
-  }
-  .period { color: var(--muted); font-size: 15px; }
-  .org { font-weight: 700; font-size: 17px; }
-  .what { color: var(--text); font-size: 17px; }
-
-  /* Atouts */
-  .atouts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 40px; }
-  .atouts h3 { margin: 0 0 6px; font-size: 20px; }
-  .atouts p { margin: 0; color: var(--text); }
+  /* Projets phares : grille de deux */
+  .picks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(36px, 4vw, 56px) clamp(24px, 3vw, 40px); }
+  .pick { position: relative; display: flex; flex-direction: column; gap: 10px; }
+  .pick :global(.pick-media) { aspect-ratio: 16 / 10; min-height: 0; border: 1px solid var(--rule); margin-bottom: 6px; }
+  .pick:hover :global(.pick-media) { border-color: var(--blue); }
+  .pick-meta { display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: center; }
+  .pick h3 { margin: 0; font-size: clamp(26px, 2.6vw, 32px); }
+  .pick h3 a { color: var(--ink); text-decoration: none; }
+  .pick h3 a::after { content: ""; position: absolute; inset: 0; }
+  .pick:hover h3 a { color: var(--blue); }
+  .pick p { margin: 0; color: var(--text); }
+  .more { margin: clamp(32px, 4vw, 48px) 0 0; color: var(--text); max-width: 70ch; }
 
   /* Appel à l'action */
   .cta {
@@ -313,9 +225,7 @@ const revision = new Intl.DateTimeFormat("fr-FR", { month: "long", year: "numeri
   @media (max-width: 900px) {
     .figures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .figures > div:nth-child(3) { padding-left: 0; border-left: 0; }
-    .study { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .atouts { grid-template-columns: minmax(0, 1fr); }
-    .timeline li { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .picks { grid-template-columns: minmax(0, 1fr); }
   }
   @media (max-width: 760px) {
     .cartouche { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -327,6 +237,5 @@ const revision = new Intl.DateTimeFormat("fr-FR", { month: "long", year: "numeri
   @media (max-width: 560px) {
     .figures { grid-template-columns: minmax(0, 1fr); }
     .figures > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); }
-    .study { grid-template-columns: minmax(0, 1fr); }
   }
 </style>

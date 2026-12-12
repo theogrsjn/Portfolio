@@ -8,12 +8,16 @@ period: Septembre – décembre 2026
 context: Projet pluridisciplinaire en équipe (PPE), ING4, ECE Paris
 order: 9
 kind: etudes
+featured: true
 category: Vision par ordinateur
 stack: [Python, PyTorch, Ultralytics YOLO26, BoT-SORT, ResNet-50, PySide6 (Qt), Google Colab]
 cover: "[Capture : le logiciel Sentinel Vision en fonctionnement]"
-image: ../../assets/projets/sentinel-leviers-map.png
-imageAlt: "Graphique des trois leviers qui portent la précision du détecteur (mAP50-95) de 0,536 à 0,587 : jeux de données externes, résolution 1280 px et modèle YOLO26m"
-imageFit: contain
+image: ../../assets/projets/sentinel-logiciel.jpg
+imageAlt: "Le logiciel Sentinel Vision en direct sur une vidéo de foule : chaque personne est encadrée avec son identifiant de suivi, une alerte d'affluence critique s'affiche, et les panneaux latéraux montrent les modèles chargés, leurs latences et les performances"
+imagePosition: "center top"
+gallery:
+  - src: ../../assets/projets/sentinel-leviers-map.png
+    alt: "Les trois leviers qui portent la précision du détecteur (mAP50-95) de 0,536 à 0,587 : jeux de données externes, résolution 1280 px et modèle YOLO26m"
 download:
   href: /downloads/SentinelVision.exe
   label: Télécharger pour Windows
