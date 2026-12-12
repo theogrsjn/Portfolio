@@ -5,7 +5,7 @@ summary: Co-fondateur et responsable mécanique. Un véhicule à l'échelle 1/10
 status: termine
 statusLabel: 6e mondial
 role: Co-fondateur et responsable mécanique / CAO
-period: Mars 2026 → aujourd'hui
+period: Mars 2026 – aujourd'hui
 order: 1
 featured: true
 category: Mécanique

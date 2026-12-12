@@ -4,7 +4,7 @@ eyebrow: Mécatronique · FabLab
 summary: "Une table interactive à surface dynamique : des tiges pilotées par servomoteurs matérialisent des données numériques en 3D, sur le principe d'inFORM du MIT."
 status: termine
 role: Conception mécanique et électronique
-period: Octobre 2024 → août 2026
+period: Octobre 2024 – août 2026
 context: FabLab ECE Paris
 order: 11
 kind: etudes

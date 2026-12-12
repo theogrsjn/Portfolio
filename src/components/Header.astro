@@ -1,5 +1,6 @@
 ---
-import { nav, site } from "../data/site";
+import { site } from "../data/site";
+import { menu } from "../data/nav";
 
 const path = Astro.url.pathname;
 const isCurrent = (href: string) => path === href || path.startsWith(href);
@@ -7,17 +8,14 @@ const isCurrent = (href: string) => path === href || path.startsWith(href);
 
 <header class="site-header">
   <div class="wrap bar">
-    <a href="/" class="brand" aria-label="Théo Grosjean, accueil">
-      <span class="mark" aria-hidden="true">TG</span>
-      <span class="who">
-        <span class="name">{site.name}</span>
-        <span class="role">Systèmes embarqués</span>
-      </span>
+    <a href="/" class="brand" aria-label={`${site.name}, accueil`}>
+      <span class="name">{site.name}</span>
+      <span class="role">Systèmes embarqués</span>
     </a>
 
     <nav id="menu" class="nav" aria-label="Navigation principale">
       <ul>
-        {nav.map((item) => (
+        {menu.map((item) => (
           <li>
             <a href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined}>{item.label}</a>
           </li>
@@ -28,13 +26,13 @@ const isCurrent = (href: string) => path === href || path.startsWith(href);
     <div class="tools">
       <button class="icon-btn" type="button" aria-label="Changer de thème" data-theme-toggle>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <circle cx="12" cy="12" r="9"></circle>
-          <path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"></path>
+          <circle cx="12" cy="12" r="8.5"></circle>
+          <path d="M12 3.5a8.5 8.5 0 0 0 0 17z" fill="currentColor"></path>
         </svg>
       </button>
       <a class="btn btn--solid btn--sm cta" href="/contact/">Me contacter</a>
       <button class="icon-btn burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu" data-menu-toggle>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
           <path d="M4 7h16M4 12h16M4 17h16"></path>
         </svg>
       </button>
@@ -70,77 +68,73 @@ const isCurrent = (href: string) => path === href || path.startsWith(href);
     top: 0;
     z-index: 20;
     background: var(--header-bg);
-    backdrop-filter: saturate(1.4) blur(12px);
-    -webkit-backdrop-filter: saturate(1.4) blur(12px);
-    border-bottom: 1px solid var(--line-soft);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--rule);
+    font-family: var(--font-display);
   }
   .bar {
     display: flex;
     align-items: center;
-    gap: 24px;
-    min-height: 68px;
+    gap: 28px;
+    min-height: 66px;
   }
   .brand {
     display: flex;
-    align-items: center;
+    align-items: baseline;
     gap: 12px;
     text-decoration: none;
-    color: var(--fg);
+    color: var(--ink);
     margin-right: auto;
+    line-height: 1.2;
   }
-  .mark {
-    display: grid;
-    place-items: center;
-    width: 36px;
-    height: 36px;
-    border-radius: 9px;
-    background: var(--fg);
-    color: var(--bg);
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-stretch: 110%;
-    font-size: 14px;
-    letter-spacing: -0.02em;
-  }
-  .who { display: flex; flex-direction: column; line-height: 1.2; }
-  .name { font-weight: 600; font-size: 15px; }
-  .role { font-size: 12px; color: var(--muted); }
+  .name { font-weight: 700; font-size: 18px; letter-spacing: -0.02em; }
+  .role { font-size: 14px; color: var(--muted); padding-left: 12px; border-left: 1px solid var(--rule); }
+  .brand:hover .name { color: var(--blue); }
 
-  .nav ul { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
+  .nav ul { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; }
   .nav a {
     display: block;
-    padding: 8px 12px;
-    border-radius: 8px;
+    padding: 21px 0 19px;
     color: var(--text);
     text-decoration: none;
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 500;
+    border-bottom: 2px solid transparent;
   }
-  .nav a:hover { color: var(--fg); background: var(--card); }
-  .nav a[aria-current="page"] { color: var(--fg); background: var(--card); box-shadow: inset 0 0 0 1px var(--line-soft); }
+  .nav a:hover { color: var(--ink); border-bottom-color: var(--rule); }
+  .nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--blue); }
 
-  .tools { display: flex; align-items: center; gap: 8px; }
+  .tools { display: flex; align-items: center; gap: 10px; }
   .icon-btn {
-    width: 36px;
-    height: 36px;
-    border-radius: 8px;
-    border: 1px solid var(--line-soft);
-    background: var(--card);
-    color: var(--fg);
+    width: 38px;
+    height: 38px;
+    border-radius: var(--radius);
+    border: 1px solid var(--rule);
+    background: transparent;
+    color: var(--ink);
     display: grid;
     place-items: center;
     cursor: pointer;
   }
-  .icon-btn:hover { border-color: var(--fg); }
+  .icon-btn:hover { border-color: var(--ink); }
   .burger { display: none; }
 
+  @media (max-width: 1020px) {
+    .role { display: none; }
+  }
   @media (max-width: 900px) {
     .bar { flex-wrap: wrap; gap: 12px; min-height: 60px; }
+    .role { display: inline; }
     .burger { display: grid; }
     .cta { display: none; }
     .nav { display: none; order: 3; flex-basis: 100%; padding-bottom: 12px; }
     .site-header.open .nav { display: block; }
-    .nav ul { flex-direction: column; gap: 2px; }
-    .nav a { padding: 10px 12px; }
+    .nav ul { flex-direction: column; gap: 0; }
+    .nav a { padding: 12px 0; border-bottom: 1px solid var(--rule); }
+    .nav a[aria-current="page"] { border-bottom-color: var(--rule); color: var(--blue); }
+  }
+  @media (max-width: 420px) {
+    .role { display: none; }
   }
 </style>

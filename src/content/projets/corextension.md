@@ -5,7 +5,7 @@ summary: L'éditeur de 4 logiciels étudiants que j'ai fondé et que j'héberge 
 status: en-ligne
 statusLabel: 800+ inscrits
 role: Fondateur, développeur full-stack et administrateur
-period: Septembre 2025 → aujourd'hui
+period: Septembre 2025 – aujourd'hui
 order: 3
 featured: true
 category: Logiciel

@@ -4,8 +4,8 @@ eyebrow: Vision par ordinateur · IA · 2026
 summary: "Détection automatique d'événements anormaux sur des flux de vidéosurveillance multi-caméras : détection, suivi et ré-identification des personnes et des véhicules, jusqu'à un logiciel temps réel."
 status: termine
 role: Membre d'une équipe de 6
-period: Septembre → décembre 2026
-context: Projet pluridisciplinaire en équipe (PPE) · ING4 · ECE Paris
+period: Septembre – décembre 2026
+context: Projet pluridisciplinaire en équipe (PPE), ING4, ECE Paris
 order: 9
 kind: etudes
 category: Vision par ordinateur

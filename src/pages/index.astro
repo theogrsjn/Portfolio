@@ -1,92 +1,151 @@
 ---
 import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
-import ProjectCard from "../components/ProjectCard.astro";
-import { site, stats, domains, experience } from "../data/site";
+import ProjectFeature from "../components/ProjectFeature.astro";
+import { site, stats, domains, experience, education, atouts } from "../data/site";
 
 const all = await getCollection("projets");
-const featured = all.filter((p) => p.data.featured).sort((a, b) => a.data.order - b.data.order);
-const studyCount = all.filter((p) => p.data.kind === "etudes").length;
-const figures = [...stats, { value: String(all.length), label: "projets présentés sur ce site" }];
-const recent = experience.slice(0, 4);
+const featured = all.filter((p) => p.data.kind === "personnel").sort((a, b) => a.data.order - b.data.order);
+const study = all.filter((p) => p.data.kind === "etudes").sort((a, b) => a.data.order - b.data.order);
+const revision = new Intl.DateTimeFormat("fr-FR", { month: "long", year: "numeric" }).format(new Date());
 ---
 
 <Base>
-  <section class="hero">
+  <section class="hero" aria-labelledby="nom">
+    <div class="cartouche">
+      <div class="c c-name">
+        <span class="label">Nom</span>
+        <h1 id="nom" class="display">Théo Grosjean</h1>
+      </div>
+      <div class="c c-rev">
+        <span class="label">Mis à jour</span>
+        <span class="v">{revision}</span>
+      </div>
+      <div class="c">
+        <span class="label">Discipline</span>
+        <span class="v">Systèmes embarqués</span>
+      </div>
+      <div class="c">
+        <span class="label">Formation</span>
+        <span class="v">ECE Paris, ING4 (M1)</span>
+      </div>
+      <div class="c c-wide c-blue">
+        <span class="label">Recherche</span>
+        <span class="v">Stage de 4 à 5 mois, dès avril 2027</span>
+      </div>
+      <div class="c">
+        <span class="label">Lieu</span>
+        <span class="v">{site.location}</span>
+      </div>
+      <div class="c">
+        <span class="label">Langues</span>
+        <span class="v">Français, anglais B2</span>
+      </div>
+      <div class="c c-wide">
+        <span class="label">Contact</span>
+        <a class="v" href={`mailto:${site.email}`}>{site.email}</a>
+      </div>
+    </div>
+
     <div class="intro">
-      <span class="status"><span class="dot" aria-hidden="true"></span>{site.availability.title} · avril 2027</span>
-      <h1 class="display">Théo Grosjean</h1>
-      <p class="subtitle">Étudiant ingénieur en systèmes embarqués à l'ECE Paris</p>
       <p class="lead">
         Passionné d'électronique et de vision par ordinateur, j'aime partir d'une idée pour aller jusqu'au prototype
-        fonctionnel : carte électronique, code embarqué, modèles de détection, applications web et infrastructure.
-        Je recherche un stage de 4 à 5 mois à partir d'avril 2027.
+        fonctionnel : la carte, le code embarqué, le modèle de détection, et le serveur qui fait tourner le tout.
       </p>
       <div class="actions">
         <a class="btn btn--solid" href="/projets/">Voir mes projets</a>
         <a class="btn" href={site.cv}>Télécharger le CV</a>
       </div>
     </div>
-
-    <aside class="card facts" aria-label="Chiffres clés">
-      <div class="eyebrow">En bref</div>
-      <dl>
-        {figures.map((f) => (
-          <div>
-            <dt class="display">{f.value}</dt>
-            <dd>{f.label}</dd>
-          </div>
-        ))}
-      </dl>
-    </aside>
   </section>
 
-  <section aria-labelledby="domaines">
-    <div class="section-head">
-      <h2 id="domaines" class="display">Ce que je fais</h2>
-    </div>
-    <div class="domains">
-      {domains.map((d) => (
-        <div class="card domain">
-          <h3>{d.title}</h3>
-          <p>{d.text}</p>
+  <section aria-labelledby="chiffres">
+    <h2 id="chiffres" class="sr-only">Quelques chiffres</h2>
+    <dl class="figures">
+      {stats.map((s) => (
+        <div>
+          <dt class="display">{s.value}</dt>
+          <dd>{s.label}</dd>
         </div>
       ))}
-    </div>
+    </dl>
   </section>
 
   <section aria-labelledby="projets">
     <div class="section-head">
-      <h2 id="projets" class="display">Projets phares</h2>
-      <a href="/projets/">Tous les projets →</a>
+      <h2 id="projets" class="display">Projets personnels</h2>
+      <a href="/projets/">Tous les projets</a>
     </div>
-    <div class="grid-cards">
-      {featured.map((p) => <ProjectCard project={p} />)}
+    <div class="features">
+      {featured.map((p) => <ProjectFeature project={p} />)}
     </div>
-    <p class="more muted">
-      Et {studyCount} projets d'études : vidéosurveillance intelligente, rover piloté en Wi-Fi, caisse sur microcontrôleur PIC, Fruit Ninja sur FPGA…
-      <a href="/projets/#etudes">Les découvrir</a>
-    </p>
+  </section>
+
+  <section aria-labelledby="etudes">
+    <div class="section-head">
+      <h2 id="etudes" class="display">Projets d'études</h2>
+      <p>{study.length} projets menés à l'ECE et à Hanyang, souvent en équipe.</p>
+    </div>
+    <ul class="study">
+      {study.map((p) => (
+        <li>
+          <a href={`/projets/${p.id}/`}>
+            <span class="s-title">{p.data.title}</span>
+            <span class="s-cat">{p.data.category}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section aria-labelledby="domaines">
+    <div class="section-head">
+      <h2 id="domaines" class="display">Ce que je sais faire</h2>
+      <a href="/parcours/#competences">Toutes les compétences</a>
+    </div>
+    <dl class="domains">
+      {domains.map((d) => (
+        <div>
+          <dt>{d.title}</dt>
+          <dd>{d.text}</dd>
+        </div>
+      ))}
+    </dl>
   </section>
 
   <section aria-labelledby="parcours">
     <div class="section-head">
-      <h2 id="parcours" class="display">Parcours récent</h2>
-      <a href="/parcours/">Parcours complet →</a>
+      <h2 id="parcours" class="display">Parcours</h2>
+      <a href="/parcours/">Le détail de chaque expérience</a>
     </div>
     <ol class="timeline">
-      {recent.map((e) => (
+      {[...experience, ...education].map((e) => (
         <li>
-          <span class="mono muted period">{e.period}</span>
-          <span class="what"><strong>{e.org}</strong> · {e.title}</span>
+          <span class="period">{e.period}</span>
+          <span class="org">{e.org}</span>
+          <span class="what">{e.title}</span>
         </li>
       ))}
     </ol>
   </section>
 
-  <section class="card cta">
+  <section aria-labelledby="atouts">
+    <div class="section-head">
+      <h2 id="atouts" class="display">Ma façon de travailler</h2>
+    </div>
+    <div class="atouts">
+      {atouts.map((a) => (
+        <div>
+          <h3>{a.title}</h3>
+          <p>{a.text}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="cta" aria-labelledby="cta">
     <div>
-      <h2 class="display">Un stage en systèmes embarqués à proposer ?</h2>
+      <h2 id="cta" class="display">Un stage en systèmes embarqués à proposer ?</h2>
       <p>{site.availability.detail}. {site.availability.sectors}</p>
     </div>
     <div class="cta-actions">
@@ -97,68 +156,177 @@ const recent = experience.slice(0, 4);
 </Base>
 
 <style>
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  /* Hero : un cartouche de plan posé sur une grille millimétrée */
   .hero {
+    position: relative;
+    padding: clamp(36px, 6vw, 80px) 0 clamp(8px, 2vw, 24px);
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0 calc(-1 * var(--gutter));
+    z-index: -1;
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 24px 24px;
+    mask-image: linear-gradient(to bottom, #000 55%, transparent);
+    -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+  }
+  .cartouche {
     display: grid;
-    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-    gap: clamp(28px, 4vw, 56px);
-    align-items: center;
-    padding: clamp(40px, 7vw, 88px) 0 clamp(16px, 3vw, 32px);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border: 2px solid var(--rule-strong);
+    background: var(--surface);
+    font-family: var(--font-display);
   }
-  .intro { display: flex; flex-direction: column; gap: 16px; }
-  .status {
-    align-self: flex-start;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 5px 12px;
-    border: 1px solid var(--line-soft);
-    border-radius: 999px;
-    background: var(--card);
-    font-size: 13px;
-    font-weight: 500;
+  .c {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px 16px 14px;
+    border-right: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    min-width: 0;
   }
-  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok-fg); }
-  h1 { margin: 0; font-size: var(--fs-hero); line-height: 1.05; }
-  .subtitle { margin: 0; font-size: var(--fs-h2); font-weight: 500; color: var(--text); line-height: 1.3; }
-  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+  .c-name { grid-column: 1 / 4; padding: 14px 18px 20px; border-right: 1px solid var(--rule); }
+  .c-rev { justify-content: flex-start; }
+  .c-wide { grid-column: span 2; }
+  .c-rev, .c:nth-child(5), .c:nth-child(8) { border-right: 0; }
+  .c:nth-last-child(-n + 3) { border-bottom: 0; }
+  .v { font-size: 18px; font-weight: 600; line-height: 1.3; color: var(--ink); overflow-wrap: anywhere; }
+  a.v { text-decoration: none; }
+  a.v:hover { color: var(--blue); text-decoration: underline; }
+  .c-blue { background: var(--blue); }
+  .c-blue .label, .c-blue .v { color: var(--on-blue); }
+  h1 {
+    margin: 0;
+    font-size: var(--fs-hero);
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+  }
 
-  .facts dl { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; }
-  .facts dt { font-size: 30px; line-height: 1.1; }
-  .facts dd { margin: 4px 0 0; font-size: 13px; color: var(--muted); line-height: 1.4; }
-
-  .domains { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 16px; }
-  .domain h3 { margin: 0; font-size: 17px; }
-  .domain p { margin: 0; font-size: 15px; color: var(--text); }
-
-  .more { margin: 20px 0 0; font-size: 15px; }
-
-  .timeline { list-style: none; margin: 0; padding: 0; }
-  .timeline li {
+  .intro {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px 24px;
-    padding: 14px 0;
-    border-bottom: 1px solid var(--line-soft);
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px 40px;
+    margin-top: clamp(28px, 4vw, 44px);
   }
-  .period { flex: 0 0 200px; font-size: 13px; padding-top: 2px; }
-  .what { flex: 1 1 360px; min-width: 0; }
-  .what strong { font-weight: 600; }
+  .intro .lead { flex: 1 1 520px; color: var(--ink); }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
+  /* Chiffres */
+  .figures {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    margin: clamp(48px, 6vw, 80px) 0 0;
+    border-top: 2px solid var(--rule-strong);
+  }
+  .figures > div { padding: 18px 20px 4px 0; }
+  .figures > div + div { padding-left: 20px; border-left: 1px solid var(--rule); }
+  .figures dt { font-size: clamp(36px, 4vw, 52px); color: var(--blue); }
+  .figures dd { margin: 8px 0 0; font-size: 15px; line-height: 1.5; color: var(--text); }
+
+  .features { display: flex; flex-direction: column; gap: clamp(40px, 5vw, 64px); }
+
+  /* Projets d'études : index compact */
+  .study {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 32px;
+    font-family: var(--font-display);
+  }
+  .study a {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--rule);
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .s-title { font-weight: 600; font-size: 17px; }
+  .s-cat { font-size: 14px; color: var(--muted); text-align: right; }
+  .study a:hover .s-title { color: var(--blue); }
+
+  /* Domaines */
+  .domains {
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+    gap: 28px 40px;
+  }
+  .domains dt { font-family: var(--font-display); font-weight: 700; font-size: 20px; letter-spacing: -0.01em; }
+  .domains dd { margin: 4px 0 0; color: var(--text); }
+
+  /* Parcours */
+  .timeline { list-style: none; margin: 0; padding: 0; font-family: var(--font-display); }
+  .timeline li {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr) minmax(0, 1.4fr);
+    gap: 4px 24px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .period { color: var(--muted); font-size: 15px; }
+  .org { font-weight: 700; font-size: 17px; }
+  .what { color: var(--text); font-size: 17px; }
+
+  /* Atouts */
+  .atouts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 40px; }
+  .atouts h3 { margin: 0 0 6px; font-size: 20px; }
+  .atouts p { margin: 0; color: var(--text); }
+
+  /* Appel à l'action */
   .cta {
-    margin-top: clamp(48px, 6vw, 80px);
-    flex-direction: row;
+    margin-top: clamp(72px, 9vw, 120px);
+    display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 20px 32px;
-    padding: clamp(24px, 3vw, 36px);
+    gap: 20px 40px;
+    padding: clamp(24px, 3.5vw, 40px);
+    border: 2px solid var(--rule-strong);
+    background: var(--blue-wash);
   }
-  .cta > div:first-child { flex: 1 1 420px; min-width: 0; }
-  .cta h2 { margin: 0 0 6px; font-size: var(--fs-h2); }
-  .cta p { margin: 0; color: var(--text); font-size: 15px; }
+  .cta > div:first-child { flex: 1 1 460px; min-width: 0; }
+  .cta h2 { margin: 0 0 8px; font-size: var(--fs-h2); }
+  .cta p { margin: 0; color: var(--text); }
   .cta-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
-  @media (max-width: 860px) {
-    .hero { grid-template-columns: minmax(0, 1fr); }
+  @media (max-width: 900px) {
+    .figures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .figures > div:nth-child(3) { padding-left: 0; border-left: 0; }
+    .study { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .atouts { grid-template-columns: minmax(0, 1fr); }
+    .timeline li { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  }
+  @media (max-width: 760px) {
+    .cartouche { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .c, .c-name, .c-rev, .c:nth-last-child(-n + 3) { border-right: 0; border-bottom: 1px solid var(--rule); }
+    .c-name, .c-wide, .c:nth-child(4) { grid-column: 1 / -1; }
+    .c-rev, .c:nth-child(6) { border-right: 1px solid var(--rule); }
+    .c:last-child { border-bottom: 0; }
+  }
+  @media (max-width: 560px) {
+    .figures { grid-template-columns: minmax(0, 1fr); }
+    .figures > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); }
+    .study { grid-template-columns: minmax(0, 1fr); }
   }
 </style>

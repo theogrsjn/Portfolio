@@ -3,7 +3,7 @@ import Base from "../layouts/Base.astro";
 
 const layers = [
   { name: "Cloudflare", role: "DNS et exposition publique des sites, protection en frontal." },
-  { name: "Tailscale · WireGuard", role: "Accès à distance chiffré pour l'administration." },
+  { name: "Tailscale et WireGuard", role: "Accès à distance chiffré pour l'administration." },
   { name: "Réseau Ubiquiti", role: "Routage, Wi-Fi et segmentation du réseau en VLAN." },
   { name: "Proxmox", role: "Hyperviseur : machines virtuelles et conteneurs sur le serveur." },
   { name: "NAS", role: "Stockage des données et des sauvegardes." },
@@ -14,7 +14,6 @@ const layers = [
 
 <Base title="Homelab" description="L'infrastructure réseau et serveur auto-hébergée de Théo Grosjean depuis 2023 : Proxmox, Docker, VLAN, Cloudflare, Tailscale, WireGuard, Grafana.">
   <section class="page-head">
-    <div class="eyebrow">Homelab</div>
     <h1 class="display">Mon infrastructure</h1>
     <p class="lead">Mon laboratoire personnel depuis 2023, et l'environnement de production de mes projets : les sites CoreXtension et ce portfolio tournent dessus.</p>
   </section>
@@ -37,9 +36,9 @@ const layers = [
     </div>
 
     <ol class="stack" aria-label="Couches de l'infrastructure, de l'extérieur vers l'intérieur">
-      <li class="edge mono muted">Internet</li>
+      <li class="edge">Internet</li>
       {layers.map((l) => (
-        <li class="card layer">
+        <li class="layer">
           <div class="display lname">{l.name}</div>
           <p>{l.role}</p>
         </li>
@@ -49,31 +48,37 @@ const layers = [
 </Base>
 
 <style>
-  .layout { display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start; }
-  .layout .prose { flex: 1 1 480px; min-width: 0; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 64px); align-items: start; }
   .layout .prose h2:first-child { margin-top: 0; }
   .note { font-size: 15px; }
+  /* schéma en couches, de l'extérieur vers l'intérieur */
   .stack {
-    flex: 1 1 380px;
-    min-width: 0;
     list-style: none;
     margin: 0;
     padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
+    border: 2px solid var(--rule-strong);
+    background: var(--surface);
+    font-family: var(--font-display);
   }
-  .edge { text-align: center; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; padding-bottom: 4px; }
-  .layer { position: relative; gap: 6px; padding: 18px 22px; }
-  .layer + .layer::before {
-    content: "";
-    position: absolute;
-    top: -10px;
-    left: 50%;
-    width: 1.5px;
-    height: 10px;
-    background: var(--line);
+  .edge {
+    padding: 10px 18px;
+    background: var(--blue);
+    color: var(--on-blue);
+    font-weight: 600;
   }
-  .lname { font-size: 16px; }
-  .layer p { margin: 0; color: var(--text); font-size: 15px; }
+  .layer {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    gap: 4px 18px;
+    padding: 14px 18px;
+    border-top: 1px solid var(--rule);
+  }
+  .lname { font-size: 17px; }
+  .layer p { margin: 0; color: var(--text); font-size: 15px; line-height: 1.5; font-family: var(--font-body); }
+  @media (max-width: 860px) {
+    .layout { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 480px) {
+    .layer { grid-template-columns: minmax(0, 1fr); }
+  }
 </style>

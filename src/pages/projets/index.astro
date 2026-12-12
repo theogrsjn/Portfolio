@@ -1,54 +1,51 @@
 ---
 import { getCollection } from "astro:content";
 import Base from "../../layouts/Base.astro";
-import ProjectCard from "../../components/ProjectCard.astro";
+import ProjectFeature from "../../components/ProjectFeature.astro";
+import ProjectRow from "../../components/ProjectRow.astro";
 
 const all = (await getCollection("projets")).sort((a, b) => a.data.order - b.data.order);
-const sections = [
-  {
-    id: "personnels",
-    title: "Projets personnels",
-    intro: "Des projets lancés de ma propre initiative, de l'idée jusqu'à la mise en service.",
-    items: all.filter((p) => p.data.kind === "personnel"),
-  },
-  {
-    id: "etudes",
-    title: "Projets d'études",
-    intro: "Des projets réalisés pendant mon cursus d'ingénieur, souvent en équipe.",
-    items: all.filter((p) => p.data.kind === "etudes"),
-  },
-];
+const personal = all.filter((p) => p.data.kind === "personnel");
+const study = all.filter((p) => p.data.kind === "etudes");
 ---
 
-<Base title="Projets" description="Projets de Théo Grosjean : électronique embarquée, robotique, véhicule hydrogène, logiciels full-stack et infrastructure.">
+<Base title="Projets" description="Projets de Théo Grosjean : électronique embarquée, robotique, vision par ordinateur, véhicule hydrogène, logiciels full-stack et infrastructure.">
   <section class="page-head">
-    <div class="eyebrow">Projets</div>
-    <h1 class="display">Ce que je construis</h1>
-    <p class="lead">Des cartes électroniques, un rover, un véhicule à hydrogène, des logiciels utilisés par des centaines d'étudiants.</p>
-    <nav class="jump" aria-label="Sections">
-      {sections.map((s) => <a class="pill" href={`#${s.id}`}>{s.title} <span class="mono muted">{s.items.length}</span></a>)}
+    <h1 class="display">Projets</h1>
+    <p class="lead">
+      Des cartes électroniques, un rover, un véhicule à hydrogène, un logiciel de vidéosurveillance et des applications
+      utilisées par des centaines d'étudiants. {all.length} projets au total.
+    </p>
+    <nav class="jump" aria-label="Sections de la page">
+      <a href="#personnels">Projets personnels ({personal.length})</a>
+      <a href="#etudes">Projets d'études ({study.length})</a>
     </nav>
   </section>
 
-  {sections.map((s) => (
-    <section id={s.id}>
-      <div class="section-head">
-        <h2 class="display">{s.title}</h2>
-        <span class="muted">{s.intro}</span>
-      </div>
-      <div class="row grid">
-        {s.items.map((p) => <ProjectCard project={p} />)}
-      </div>
-    </section>
-  ))}
+  <section id="personnels" aria-labelledby="t-personnels">
+    <div class="section-head">
+      <h2 id="t-personnels" class="display">Projets personnels</h2>
+      <p>Lancés de ma propre initiative, de l'idée jusqu'à la mise en service.</p>
+    </div>
+    <div class="features">
+      {personal.map((p) => <ProjectFeature project={p} headingLevel="h3" />)}
+    </div>
+  </section>
+
+  <section id="etudes" aria-labelledby="t-etudes">
+    <div class="section-head">
+      <h2 id="t-etudes" class="display">Projets d'études</h2>
+      <p>Réalisés pendant mon cursus d'ingénieur, souvent en équipe.</p>
+    </div>
+    <ul class="rows">
+      {study.map((p) => <ProjectRow project={p} />)}
+    </ul>
+  </section>
 </Base>
 
 <style>
-  .jump { display: flex; flex-wrap: wrap; gap: 8px; }
-  .jump .pill { color: var(--fg); text-decoration: none; gap: 8px; }
-  .jump .pill:hover { background: var(--fg); color: var(--bg); }
-  .jump .pill:hover .muted { color: inherit; }
+  .jump { display: flex; flex-wrap: wrap; gap: 8px 24px; font-family: var(--font-display); font-weight: 600; }
   section[id] { scroll-margin-top: 24px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
-  .section-head span { font-size: 15px; }
+  .features { display: flex; flex-direction: column; gap: clamp(40px, 5vw, 64px); }
+  .rows { list-style: none; margin: -20px 0 0; padding: 0; }
 </style>

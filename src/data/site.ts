@@ -4,7 +4,7 @@
 export const site = {
   name: "Théo Grosjean",
   url: "https://theogrsjn.fr",
-  title: "Théo Grosjean · Étudiant ingénieur en systèmes embarqués",
+  title: "Théo Grosjean, élève ingénieur en systèmes embarqués",
   description:
     "Portfolio de Théo Grosjean, étudiant ingénieur en systèmes embarqués à l'ECE Paris : électronique, code embarqué, vision par ordinateur, applications web et infrastructure auto-hébergée.",
   email: "contact@theogrsjn.fr",
@@ -13,10 +13,11 @@ export const site = {
   cv: "/cv/TheoGROSJEAN-CV-Embarque.pdf",
   cvAlt: "/cv/TheoGROSJEAN-CV-Logiciel-IA.pdf",
   location: "Paris et périphérie",
+  permis: "Permis A2",
   availability: {
     short: "Stage dès avril 2027",
     title: "Disponible en stage",
-    detail: "4 à 5 mois · début entre le 19 avril et le 17 mai 2027 · Paris et périphérie",
+    detail: "4 à 5 mois, avec un début entre le 19 avril et le 17 mai 2027, à Paris et en périphérie",
     sectors: "Défense, aéronautique, spatial, robotique, objets connectés ou télécoms.",
   },
 };
@@ -25,14 +26,17 @@ export const nav = [
   { href: "/projets/", label: "Projets" },
   { href: "/parcours/", label: "Parcours" },
   { href: "/homelab/", label: "Homelab" },
+  { href: "/photos/", label: "Photos" },
   { href: "/a-propos/", label: "À propos" },
   { href: "/contact/", label: "Contact" },
 ];
 
+// Chiffres clés repris du CV (accueil)
 export const stats = [
-  { value: "6e", label: "place mondiale au Hydrogen Grand Prix 2026" },
-  { value: "800+", label: "utilisateurs inscrits sur CoreXtension" },
-  { value: "50+", label: "utilisateurs actifs par jour" },
+  { value: "6e", label: "place mondiale au Hydrogen Grand Prix 2026, 520 tours en 4 h d'endurance" },
+  { value: "800+", label: "inscrits sur CoreXtension, plus de 50 utilisateurs actifs chaque jour" },
+  { value: "3.63", label: "de GPA en échange à Hanyang University, Corée du Sud" },
+  { value: "855", label: "au TOEIC, anglais niveau B2 (IELTS 6.0)" },
 ];
 
 export const domains = [
@@ -53,7 +57,7 @@ export type Entry = {
 
 export const experience: Entry[] = [
   {
-    period: "Mars 2026 → aujourd'hui",
+    period: "Mars 2026 – aujourd'hui",
     title: "Co-fondateur et responsable mécanique / CAO",
     org: "H2 Racing ECE Paris",
     place: "Paris",
@@ -64,7 +68,7 @@ export const experience: Entry[] = [
     ],
   },
   {
-    period: "Sept. 2025 → aujourd'hui",
+    period: "Sept. 2025 – aujourd'hui",
     title: "Fondateur",
     org: "CoreXtension",
     points: [
@@ -74,7 +78,7 @@ export const experience: Entry[] = [
     ],
   },
   {
-    period: "Janv. 2026 → fév. 2026",
+    period: "Janv. 2026 – fév. 2026",
     title: "Stagiaire annotation d'images",
     org: "Thales LAS",
     place: "Élancourt",
@@ -85,7 +89,7 @@ export const experience: Entry[] = [
     ],
   },
   {
-    period: "Sept. 2024 → aujourd'hui",
+    period: "Sept. 2024 – aujourd'hui",
     title: "Ambassadeur FabLab",
     org: "ECE Paris",
     place: "Paris",
@@ -96,7 +100,7 @@ export const experience: Entry[] = [
     ],
   },
   {
-    period: "Sept. 2024 → juil. 2026",
+    period: "Sept. 2024 – juil. 2026",
     title: "Assistant de TP",
     org: "ECE Paris",
     place: "Paris",
@@ -105,7 +109,7 @@ export const experience: Entry[] = [
     ],
   },
   {
-    period: "Janv. 2025 → fév. 2025",
+    period: "Janv. 2025 – fév. 2025",
     title: "Stagiaire DevOps HPC",
     org: "Institut Pasteur",
     place: "Paris",
@@ -116,7 +120,7 @@ export const experience: Entry[] = [
     ],
   },
   {
-    period: "Avr. 2023 → mars 2025",
+    period: "Avr. 2023 – mars 2025",
     title: "Services à la demande (freelance)",
     org: "Yoojo",
     place: "Paris et périphérie",
@@ -128,7 +132,7 @@ export const experience: Entry[] = [
 
 export const education: Entry[] = [
   {
-    period: "Sept. 2023 → juin 2028",
+    period: "Sept. 2023 – juin 2028",
     title: "Diplôme d'ingénieur (CTI), majeure systèmes embarqués",
     org: "ECE Paris",
     place: "Paris",
@@ -138,7 +142,7 @@ export const education: Entry[] = [
     ],
   },
   {
-    period: "Sept. 2025 → déc. 2025",
+    period: "Sept. 2025 – déc. 2025",
     title: "Échange universitaire, GPA 3.63",
     org: "Hanyang University",
     place: "Ansan, Corée du Sud",
@@ -159,6 +163,17 @@ export const skills = [
 ];
 
 export const languages = [
-  { name: "Français", level: "Langue maternelle" },
-  { name: "Anglais", level: "B2 · TOEIC 855, IELTS 6.0" },
+  { name: "Français", level: "Langue maternelle (C2)" },
+  { name: "Anglais", level: "B2, TOEIC 855 et IELTS 6.0" },
+];
+
+export const atouts = [
+  { title: "Esprit d'initiative", text: "RAIM, CoreXtension, l'écurie H2 Racing : des projets que j'ai lancés moi-même." },
+  { title: "Curiosité technique et auto-formation", text: "Linux, le full-stack ou la conception de PCB, appris en construisant." },
+  { title: "Pédagogie", text: "Formations entre pairs au FabLab et assistanat de TP pour les ING1 et ING2." },
+];
+
+export const interests = [
+  { title: "Photographie", text: "Paysages, portraits et retouche." },
+  { title: "Bourse et immobilier", text: "Investissements sur le moyen et le long terme." },
 ];

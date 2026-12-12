@@ -59,6 +59,7 @@ const board = ["X", "O", "", "O", "X", "", "", "O", "X"];
 </div>
 
 <style>
+  .mono { font-family: var(--font-display); }
   .eco {
     flex: 1;
     display: flex;
@@ -67,8 +68,8 @@ const board = ["X", "O", "", "O", "X", "", "", "O", "X"];
     container-type: inline-size;
     overflow: hidden;
     background:
-      radial-gradient(circle at 1px 1px, var(--line-soft) 1px, transparent 0) 0 0 / 18px 18px,
-      var(--bg);
+      radial-gradient(circle at 1px 1px, var(--rule) 1px, transparent 0) 0 0 / 18px 18px,
+      var(--paper);
   }
   .desk {
     position: relative;
@@ -82,8 +83,8 @@ const board = ["X", "O", "", "O", "X", "", "", "O", "X"];
 
   /* fenêtres */
   .win {
-    background: var(--card);
-    border: 1px solid var(--line-soft);
+    background: var(--surface);
+    border: 1px solid var(--rule);
     border-radius: 10px;
     box-shadow: 0 10px 24px -14px rgb(0 0 0 / 0.35);
     overflow: hidden;
@@ -103,12 +104,12 @@ const board = ["X", "O", "", "O", "X", "", "", "O", "X"];
     align-items: center;
     gap: 4px;
     padding: 0.5em 0.7em;
-    border-bottom: 1px solid var(--line-soft);
+    border-bottom: 1px solid var(--rule);
     font-weight: 600;
     font-size: 0.9em;
   }
-  .bar i { width: 0.6em; height: 0.6em; border-radius: 50%; background: var(--line-soft); }
-  .bar i:first-child { background: var(--accent); }
+  .bar i { width: 0.6em; height: 0.6em; border-radius: 50%; background: var(--rule); }
+  .bar i:first-child { background: var(--blue); }
   .bar span { margin-left: 0.4em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .body { padding: 0.8em; display: flex; flex-direction: column; gap: 0.6em; min-height: 6.5em; }
 
@@ -116,12 +117,12 @@ const board = ["X", "O", "", "O", "X", "", "", "O", "X"];
   .avg { display: flex; align-items: baseline; gap: 0.5em; flex-wrap: wrap; }
   .lbl { color: var(--muted); font-size: 0.85em; }
   .avg b { font-size: 1.8em; }
-  .up { color: var(--ok-fg); background: var(--ok-bg); border-radius: 999px; padding: 0 0.5em; font-size: 0.85em; }
+  .up { color: var(--blue); background: var(--blue-wash); border-radius: 999px; padding: 0 0.5em; font-size: 0.85em; }
   .chart { height: 4em; display: flex; align-items: flex-end; gap: 6%; }
   .chart span {
     flex: 1;
     height: var(--h);
-    background: var(--accent);
+    background: var(--blue);
     border-radius: 3px 3px 0 0;
     opacity: 0.85;
     transform-origin: bottom;
@@ -134,7 +135,7 @@ const board = ["X", "O", "", "O", "X", "", "", "O", "X"];
   /* LaTeXtension */
   .src {
     font-size: 0.85em;
-    background: var(--bg);
+    background: var(--paper);
     border-radius: 6px;
     padding: 0.4em 0.6em;
     white-space: nowrap;
@@ -146,7 +147,7 @@ const board = ["X", "O", "", "O", "X", "", "", "O", "X"];
     height: 1em;
     margin-left: 2px;
     vertical-align: -0.15em;
-    background: var(--accent);
+    background: var(--blue);
     animation: blink 1s steps(1) infinite;
   }
   @keyframes blink { 50% { opacity: 0; } }
@@ -178,14 +179,14 @@ const board = ["X", "O", "", "O", "X", "", "", "O", "X"];
     place-items: center;
     font-size: 0.8em;
     font-weight: 700;
-    background: var(--ok-bg);
-    color: var(--ok-fg);
+    background: var(--blue-wash);
+    color: var(--blue);
   }
   .pop { animation: pop 3s ease-in-out infinite; }
   @keyframes pop {
-    0%, 40% { background: var(--bg); color: transparent; scale: 1; }
+    0%, 40% { background: var(--paper); color: transparent; scale: 1; }
     50% { scale: 1.3; }
-    60%, 100% { background: var(--ok-bg); color: var(--ok-fg); scale: 1; }
+    60%, 100% { background: var(--blue-wash); color: var(--blue); scale: 1; }
   }
 
   /* Jeux */
@@ -196,12 +197,12 @@ const board = ["X", "O", "", "O", "X", "", "", "O", "X"];
     grid-template-columns: repeat(3, 1.7em);
     grid-auto-rows: 1.7em;
     gap: 2px;
-    background: var(--line-soft);
+    background: var(--rule);
     border-radius: 6px;
     overflow: hidden;
   }
-  .ttt span { background: var(--card); display: grid; place-items: center; font-weight: 700; font-size: 1.1em; }
-  .ttt .x { color: var(--accent); }
+  .ttt span { background: var(--surface); display: grid; place-items: center; font-weight: 700; font-size: 1.1em; }
+  .ttt .x { color: var(--blue); }
   .ttt .o { color: var(--muted); }
   .strike {
     position: absolute;
@@ -209,7 +210,7 @@ const board = ["X", "O", "", "O", "X", "", "", "O", "X"];
     top: 50%;
     width: 130%;
     height: 2px;
-    background: var(--accent);
+    background: var(--blue);
     rotate: 45deg;
     translate: -50% -50%;
     transform-origin: center;
@@ -228,15 +229,15 @@ const board = ["X", "O", "", "O", "X", "", "", "O", "X"];
     top: 50%;
     translate: -50% -50%;
     z-index: 2;
-    background: var(--accent);
-    color: var(--on-accent);
+    background: var(--blue);
+    color: var(--on-blue);
     border-radius: 999px;
     padding: 0.5em 1.2em;
     display: flex;
     flex-direction: column;
     align-items: center;
     white-space: nowrap;
-    box-shadow: 0 0 0 6px var(--bg);
+    box-shadow: 0 0 0 6px var(--paper);
   }
   .hub .display { font-size: 1.4em; }
   .hub .display span { opacity: 0.7; }

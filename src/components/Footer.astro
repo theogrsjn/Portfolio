@@ -1,102 +1,90 @@
 ---
-import { nav, site } from "../data/site";
+import { site } from "../data/site";
+import { menu } from "../data/nav";
 const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
   <div class="wrap">
-    <div class="cols">
-      <div class="about">
-        <div class="brand">
-          <span class="mark" aria-hidden="true">TG</span>
-          <span class="name">{site.name}</span>
-        </div>
-        <p>Étudiant ingénieur en systèmes embarqués à l'ECE Paris. Du circuit imprimé au serveur.</p>
-        <p class="avail"><span class="dot" aria-hidden="true"></span>{site.availability.title} · avril 2027</p>
+    <div class="block">
+      <div class="cell who">
+        <span class="label">Auteur</span>
+        <span class="name">{site.name}</span>
+        <span class="muted">Élève ingénieur en systèmes embarqués, ECE Paris</span>
       </div>
-
-      <div>
-        <h2 class="col-title">Navigation</h2>
+      <div class="cell">
+        <span class="label">Disponibilité</span>
+        <span>{site.availability.short}</span>
+        <span class="muted">4 à 5 mois, {site.location}</span>
+      </div>
+      <div class="cell">
+        <span class="label">Contact</span>
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+        <a href={site.linkedin} rel="me noopener" target="_blank">LinkedIn</a>
+      </div>
+      <div class="cell">
+        <span class="label">CV en PDF</span>
+        <a href={site.cv}>Systèmes embarqués</a>
+        <a href={site.cvAlt}>Logiciel et IA</a>
+      </div>
+      <nav class="cell pages" aria-label="Pages du site">
+        <span class="label">Pages</span>
         <ul>
           <li><a href="/">Accueil</a></li>
-          {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+          {menu.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
         </ul>
+      </nav>
+      <div class="cell foot">
+        <span>© {year} {site.name}</span>
+        <span class="muted">Conçu, développé et auto-hébergé par mes soins</span>
       </div>
-
-      <div>
-        <h2 class="col-title">Contact</h2>
-        <ul>
-          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
-          <li><a href={site.linkedin} rel="me noopener" target="_blank">LinkedIn ↗</a></li>
-          <li><a href={site.cv}>CV systèmes embarqués (PDF)</a></li>
-          <li><a href={site.cvAlt}>CV logiciel &amp; IA (PDF)</a></li>
-          <li class="muted">{site.location}</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="bottom">
-      <span>© {year} {site.name}</span>
-      <span>Site conçu et auto-hébergé par mes soins</span>
     </div>
   </div>
 </footer>
 
 <style>
   .site-footer {
-    margin-top: clamp(64px, 8vw, 104px);
-    border-top: 1px solid var(--line-soft);
-    background: var(--card);
-    font-size: var(--fs-small);
-  }
-  .cols {
-    display: grid;
-    grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
-    gap: 32px;
-    padding: 48px 0 40px;
-  }
-  .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
-  .mark {
-    display: grid;
-    place-items: center;
-    width: 32px;
-    height: 32px;
-    border-radius: 8px;
-    background: var(--fg);
-    color: var(--card);
+    margin-top: clamp(72px, 9vw, 120px);
+    padding-bottom: 32px;
     font-family: var(--font-display);
-    font-weight: 800;
-    font-stretch: 110%;
-    font-size: 13px;
+    font-size: 15px;
   }
-  .name { font-weight: 600; font-size: 15px; }
-  .about p { margin: 0 0 10px; color: var(--text); max-width: 40ch; }
-  .avail { display: flex; align-items: center; gap: 8px; }
-  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok-fg); }
-  .col-title {
-    margin: 0 0 12px;
-    font-family: var(--font-mono);
-    font-size: var(--fs-xs);
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--muted);
+  /* le pied de page reprend le cartouche de l'accueil */
+  .block {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1.2fr 1fr;
+    border: 1.5px solid var(--rule-strong);
+    background: var(--surface);
   }
-  ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-  ul a { color: var(--text); text-decoration: none; overflow-wrap: anywhere; }
-  ul a:hover { color: var(--fg); text-decoration: underline; }
-  .bottom {
+  .cell {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 8px 24px;
-    padding: 20px 0 28px;
-    border-top: 1px solid var(--line-soft);
-    color: var(--muted);
-    font-size: 13px;
+    flex-direction: column;
+    gap: 2px;
+    padding: 16px 18px 18px;
+    border-right: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    min-width: 0;
+    line-height: 1.45;
   }
-  @media (max-width: 760px) {
-    .cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-    .about { grid-column: 1 / -1; }
+  .cell:nth-child(4) { border-right: 0; }
+  .label { margin-bottom: 4px; }
+  .name { font-weight: 700; font-size: 19px; letter-spacing: -0.02em; }
+  a { color: var(--ink); text-decoration: none; overflow-wrap: anywhere; }
+  a:hover { color: var(--blue); text-decoration: underline; }
+  .pages { grid-column: 1 / 4; border-bottom: 0; }
+  .pages ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 22px; }
+  .foot { border-right: 0; border-bottom: 0; justify-content: flex-end; font-size: 14px; }
+
+  @media (max-width: 820px) {
+    .block { grid-template-columns: 1fr 1fr; }
+    .cell { border-right: 0; }
+    .who, .pages, .foot { grid-column: 1 / -1; }
+    .who, .cell:nth-child(4) { grid-column: 1 / -1; }
+    .cell:nth-child(2) { border-right: 1px solid var(--rule); }
+    .pages { border-bottom: 1px solid var(--rule); }
+  }
+  @media (max-width: 480px) {
+    .block { grid-template-columns: 1fr; }
+    .cell:nth-child(2) { border-right: 0; }
   }
 </style>

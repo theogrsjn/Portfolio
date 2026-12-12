@@ -4,8 +4,8 @@ eyebrow: Vision par ordinateur · infrarouge
 summary: Détection d'anomalies sur des images infrarouges, en comparant un modèle maison à un détecteur Ultralytics YOLO.
 status: termine
 role: Projet d'école
-period: Septembre → décembre 2025
-context: Échange universitaire · Hanyang University, Corée du Sud
+period: Septembre – décembre 2025
+context: Échange universitaire, Hanyang University, Corée du Sud
 order: 19
 kind: etudes
 category: Vision par ordinateur

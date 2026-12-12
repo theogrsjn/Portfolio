@@ -3,9 +3,9 @@ title: RAIM
 eyebrow: Électronique · optique · en cours
 summary: Viseur holographique sur PCB maison. La V1 fonctionne ; la V2 vise un module plus compact et la correction de la parallaxe optique.
 status: en-cours
-statusLabel: En développement · V2
+statusLabel: En développement, V2
 role: Projet personnel, conception de A à Z
-period: Juillet 2026 → aujourd'hui
+period: Juillet 2026 – aujourd'hui
 order: 2
 featured: true
 category: Hardware

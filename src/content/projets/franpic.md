@@ -3,9 +3,9 @@ title: PIC-MARKET
 eyebrow: Embarqué · microcontrôleur PIC · 2026
 summary: "Une caisse automatique de supermarché sur microcontrôleur PIC18F4550 : lecture de codes-barres, panier, carte de fidélité et paiement sans contact jusqu'à la facture."
 status: termine
-role: Conception du circuit sur KiCad, montage et liaison entre le matériel et le logiciel · équipe FRANPIC de 4
-period: Octobre → novembre 2026
-context: Module Microcontrôleurs · ING4 Systèmes embarqués · ECE Paris
+role: Conception du circuit sur KiCad, montage et liaison entre le matériel et le logiciel, équipe FRANPIC de 4
+period: Octobre – novembre 2026
+context: Module Microcontrôleurs, ING4 Systèmes embarqués, ECE Paris
 order: 10.5
 kind: etudes
 category: Embarqué

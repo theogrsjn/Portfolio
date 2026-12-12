@@ -64,3 +64,10 @@ imageFit: contain   # facultatif : pour un rendu CAO ou un objet sur fond blanc
 ```
 
 Tant qu'un projet n'a pas d'image, une zone hachurée affiche le texte de `cover:`.
+
+## Galerie photo
+
+Déposer les photos dans `src/assets/galerie/` (jpg, png ou webp), puis reconstruire. Elles sont triées par nom de
+fichier : préfixer par `01-`, `02-`… pour choisir l'ordre. Le texte alternatif et le lieu se renseignent dans
+`src/data/galerie.ts`. La page Photos n'apparaît dans le menu que lorsqu'au moins une image est présente.
+Pensez à retirer les métadonnées (position GPS notamment) avant de committer : le dépôt est public.

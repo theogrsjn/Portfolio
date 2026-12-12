@@ -1,0 +1,53 @@
+---
+import type { CollectionEntry } from "astro:content";
+import ProjectMedia from "./ProjectMedia.astro";
+import StatusTag from "./StatusTag.astro";
+
+interface Props {
+  project: CollectionEntry<"projets">;
+  headingLevel?: "h2" | "h3";
+}
+
+const { project: p, headingLevel = "h3" } = Astro.props;
+const H = headingLevel;
+const href = `/projets/${p.id}/`;
+---
+
+<article class="feature">
+  <a class="f-media" href={href} tabindex="-1" aria-hidden="true">
+    <ProjectMedia project={p} widths={[560, 840, 1120]} sizes="(min-width: 1000px) 640px, 100vw" />
+  </a>
+  <div class="f-body">
+    <div class="f-meta">
+      <span class="label">{p.data.category}</span>
+      <StatusTag status={p.data.status} label={p.data.statusLabel} />
+    </div>
+    <H class="display"><a href={href}>{p.data.title}</a></H>
+    <p>{p.data.summary}</p>
+    {p.data.products && <p class="label">{p.data.products.map((x) => x.name).join(", ")}</p>}
+    {!p.data.products && p.data.period && <p class="label">{p.data.period}</p>}
+  </div>
+</article>
+
+<style>
+  .feature {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(20px, 3.5vw, 48px);
+    align-items: center;
+  }
+  .feature:nth-child(even) .f-media { order: 2; }
+  .f-media { display: block; }
+  .f-media :global(.media), .f-media :global(.ph) { aspect-ratio: 16 / 10; min-height: 0; border: 1px solid var(--rule); }
+  .f-media:hover :global(.media) { border-color: var(--blue); }
+  .f-body { display: flex; flex-direction: column; gap: 10px; }
+  .f-meta { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; }
+  .f-body :is(h2, h3) { margin: 0; font-size: clamp(28px, 3vw, 38px); }
+  .f-body a { color: var(--ink); text-decoration: none; }
+  .f-body a:hover { color: var(--blue); }
+  .f-body p { margin: 0; color: var(--text); }
+  @media (max-width: 900px) {
+    .feature { grid-template-columns: minmax(0, 1fr); }
+    .feature:nth-child(even) .f-media { order: 0; }
+  }
+</style>

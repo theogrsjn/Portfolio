@@ -20,44 +20,44 @@ const { Content } = await render(project);
 ---
 
 <Base title={d.title} description={d.summary}>
-  <a class="back mono" href="/projets/">← Tous les projets</a>
+  <a class="back" href={d.kind === "etudes" ? "/projets/#etudes" : "/projets/"}>Retour aux projets</a>
 
   <header class="head">
     <div class="top">
-      <span class="eyebrow">{d.eyebrow}</span>
+      <span class="label">{d.category}</span>
       <StatusTag status={d.status} label={d.statusLabel} />
     </div>
     <h1 class="display">{d.title}</h1>
     <p class="lead">{d.summary}</p>
   </header>
 
-  <ProjectMedia project={project} tall widths={[640, 960, 1280, 1920]} sizes="(min-width: 1320px) 1240px, 100vw" eager />
+  <ProjectMedia project={project} tall widths={[640, 960, 1280, 1920]} sizes="(min-width: 1260px) 1180px, 100vw" eager />
 
   <div class="layout">
-    <aside class="card meta">
+    <aside class="meta" aria-label="Fiche du projet">
       <dl>
-        <div><dt class="mono muted">Rôle</dt><dd>{d.role}</dd></div>
-        {d.period && <div><dt class="mono muted">Période</dt><dd>{d.period}</dd></div>}
-        {d.context && <div><dt class="mono muted">Cadre</dt><dd>{d.context}</dd></div>}
+        <div><dt class="label">Rôle</dt><dd>{d.role}</dd></div>
+        {d.period && <div><dt class="label">Période</dt><dd>{d.period}</dd></div>}
+        {d.context && <div><dt class="label">Cadre</dt><dd>{d.context}</dd></div>}
         <div>
-          <dt class="mono muted">Technologies</dt>
+          <dt class="label">Technologies</dt>
           <dd class="pills">{d.stack.map((s) => <span class="pill">{s}</span>)}</dd>
         </div>
-        {d.download && (
-          <div class="download">
-            <dt class="mono muted">Télécharger</dt>
-            <dd>
-              <a class="btn btn--solid btn--sm" href={d.download.href} download>{d.download.label}</a>
-              <p class="dl-meta">{d.download.size}{d.download.requirements && ` · ${d.download.requirements}`}</p>
-              {d.download.sha256 && <p class="dl-hash" title="Empreinte SHA-256 pour vérifier le fichier">SHA-256 : {d.download.sha256}</p>}
+        {d.links && (
+          <div>
+            <dt class="label">Liens</dt>
+            <dd class="links">
+              {d.links.map((l) => <a href={l.url} rel="noopener" target="_blank">{l.label}</a>)}
             </dd>
           </div>
         )}
-        {d.links && (
-          <div>
-            <dt class="mono muted">Liens</dt>
-            <dd class="links">
-              {d.links.map((l) => <a href={l.url} rel="noopener" target="_blank">{l.label} ↗</a>)}
+        {d.download && (
+          <div class="download">
+            <dt class="label">Télécharger</dt>
+            <dd>
+              <a class="btn btn--solid btn--sm" href={d.download.href} download>{d.download.label}</a>
+              <p class="dl-meta">{d.download.size}{d.download.requirements && `, ${d.download.requirements}`}</p>
+              {d.download.sha256 && <p class="dl-hash" title="Empreinte SHA-256 pour vérifier le fichier">SHA-256 {d.download.sha256}</p>}
             </dd>
           </div>
         )}
@@ -66,26 +66,26 @@ const { Content } = await render(project);
 
     <div class="main">
       {d.facts && (
-        <div class="row facts">
+        <dl class="facts">
           {d.facts.map((f) => (
-            <div class="card">
-              <div class="display fact">{f.value}</div>
-              <div class="mono muted small">{f.label}</div>
+            <div>
+              <dt class="display">{f.value}</dt>
+              <dd>{f.label}</dd>
             </div>
           ))}
-        </div>
+        </dl>
       )}
 
       {d.products && (
-        <div class="row products">
+        <ul class="products">
           {d.products.map((p) => (
-            <div class="card product">
-              <div class="display pname">{p.name}</div>
+            <li>
+              <h2 class="display pname">{p.name}</h2>
               <p>{p.desc}</p>
-              {p.url && <a href={p.url} rel="noopener" target="_blank">{new URL(p.url).host} ↗</a>}
-            </div>
+              {p.url && <a href={p.url} rel="noopener" target="_blank">{new URL(p.url).host}</a>}
+            </li>
           ))}
-        </div>
+        </ul>
       )}
 
       <article class="prose">
@@ -93,15 +93,15 @@ const { Content } = await render(project);
       </article>
 
       {d.gallery && (
-        <section class="gallery" aria-label="Photos du projet">
-          <h2 class="display">En images</h2>
+        <section class="gallery" aria-labelledby="images">
+          <h2 id="images" class="display">En images</h2>
           <div class="shots">
             {d.gallery.map((g) => (
               <figure>
                 <a href={g.src.src} target="_blank" rel="noopener" aria-label={`Ouvrir l'image en grand : ${g.alt}`}>
                   <Image src={g.src} alt={g.alt} widths={[480, 720, 960]} sizes="(min-width: 1000px) 30vw, 100vw" format="webp" loading="lazy" />
                 </a>
-                <figcaption class="muted">{g.alt}</figcaption>
+                <figcaption>{g.alt}</figcaption>
               </figure>
             ))}
           </div>
@@ -112,45 +112,74 @@ const { Content } = await render(project);
 </Base>
 
 <style>
-  .back { display: inline-block; margin-top: 28px; font-size: 13px; color: var(--muted); text-decoration: none; }
-  .back:hover { color: var(--fg); }
-  .head { display: flex; flex-direction: column; gap: 14px; padding: 20px 0 32px; }
-  .top { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  .back {
+    display: inline-block;
+    margin-top: 28px;
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--muted);
+  }
+  .back:hover { color: var(--blue); }
+  .head { display: flex; flex-direction: column; gap: 14px; padding: 18px 0 32px; }
+  .top { display: flex; gap: 6px 18px; align-items: center; flex-wrap: wrap; }
   h1 { margin: 0; font-size: var(--fs-h1); }
 
-  .layout { display: flex; flex-wrap: wrap; gap: 32px; margin-top: 32px; align-items: flex-start; }
-  .meta { flex: 1 1 260px; max-width: 100%; position: sticky; top: 92px; }
-  @media (max-width: 900px) { .meta { position: static; } }
-  .main { flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
-  dl { margin: 0; display: flex; flex-direction: column; gap: 20px; }
-  dt { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px; }
-  dd { margin: 0; }
+  .layout {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: clamp(28px, 4vw, 56px);
+    margin-top: clamp(28px, 4vw, 48px);
+    align-items: start;
+  }
+  /* fiche du projet, dessinée comme un cartouche */
+  .meta { position: sticky; top: 90px; border: 2px solid var(--rule-strong); background: var(--surface); font-family: var(--font-display); }
+  dl { margin: 0; }
+  .meta dl > div { padding: 12px 16px 14px; border-bottom: 1px solid var(--rule); }
+  .meta dl > div:last-child { border-bottom: 0; }
+  dt { margin-bottom: 4px; }
+  dd { margin: 0; font-size: 16px; line-height: 1.45; }
   .pills { display: flex; flex-wrap: wrap; gap: 6px; }
-  .pills .pill { font-size: 13px; padding: 3px 10px; }
+  .pills .pill { font-size: 13px; }
   .links { display: flex; flex-direction: column; gap: 4px; }
+  .download { background: var(--blue-wash); }
   .download dd { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
-  .dl-meta { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.4; }
-  .dl-hash { margin: 0; font-family: var(--font-mono); font-size: 11px; color: var(--muted); overflow-wrap: anywhere; line-height: 1.4; }
+  .dl-meta { margin: 0; font-size: 14px; color: var(--text); line-height: 1.4; }
+  .dl-hash { margin: 0; font-size: 11px; color: var(--muted); overflow-wrap: anywhere; line-height: 1.4; }
 
-  .facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr)); }
-  .fact { font-size: 28px; line-height: 1.1; }
-  .small { font-size: 13px; }
-  .products { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); }
-  .pname { font-size: 17px; }
-  .product p { margin: 0; color: var(--text); font-size: 15px; }
+  .main { min-width: 0; display: flex; flex-direction: column; gap: 28px; }
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr));
+    border-top: 2px solid var(--rule-strong);
+  }
+  .facts > div { padding: 14px 16px 0 0; }
+  .facts dt { font-size: 32px; color: var(--blue); }
+  .facts dd { margin-top: 6px; font-size: 15px; color: var(--text); font-family: var(--font-body); }
 
-  .gallery { margin-top: 32px; display: flex; flex-direction: column; gap: 16px; }
-  .gallery h2 { margin: 0; font-size: 22px; }
-  .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 16px; }
+  .products { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 24px 32px; }
+  .products li { border-top: 1px solid var(--rule); padding-top: 12px; }
+  .pname { margin: 0 0 4px; font-size: 20px; }
+  .products p { margin: 0 0 4px; color: var(--text); font-size: 16px; }
+  .products a { font-family: var(--font-display); font-size: 15px; }
+
+  .gallery { margin-top: 16px; display: flex; flex-direction: column; gap: 16px; }
+  .gallery h2 { margin: 0; font-size: 25px; }
+  .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 20px; }
   figure { margin: 0; display: flex; flex-direction: column; gap: 8px; }
-  figure :global(img) { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: var(--render-bg); border: 1px solid var(--line-soft); border-radius: var(--radius-sm); }
-  figcaption { font-size: 14px; }
+  figure :global(img) { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: var(--render-bg); border: 1px solid var(--rule); border-radius: var(--radius); }
+  figure a:hover :global(img) { border-color: var(--blue); }
+  figcaption { font-size: 15px; color: var(--muted); line-height: 1.5; }
   .prose :global(blockquote) {
     margin: 0 0 24px;
-    padding: 16px 20px;
-    background: var(--warn-bg);
-    color: var(--warn-fg);
-    border-radius: var(--radius-sm);
+    padding: 14px 18px;
+    border-left: 3px solid var(--progress);
+    background: var(--surface);
   }
   .prose :global(blockquote p) { margin: 0; }
+
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: minmax(0, 1fr); }
+    .meta { position: static; }
+  }
 </style>

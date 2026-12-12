@@ -1,80 +1,144 @@
 ---
 import Base from "../layouts/Base.astro";
-import { experience, education, skills, languages, site, type Entry } from "../data/site";
+import { experience, education, skills, languages, atouts, interests, site, type Entry } from "../data/site";
 
-const blocks: { title: string; entries: Entry[] }[] = [
-  { title: "Expérience", entries: experience },
-  { title: "Formation", entries: education },
+const blocks: { id: string; title: string; entries: Entry[] }[] = [
+  { id: "experience", title: "Expérience", entries: experience },
+  { id: "formation", title: "Formation", entries: education },
 ];
 ---
 
-<Base title="Parcours" description="Expériences, formation et compétences de Théo Grosjean, étudiant ingénieur en systèmes embarqués.">
+<Base title="Parcours" description="Expériences, formation, compétences et langues de Théo Grosjean, élève ingénieur en systèmes embarqués à l'ECE Paris.">
   <section class="page-head">
-    <div class="eyebrow">Parcours</div>
-    <h1 class="display">Expériences et formation</h1>
+    <h1 class="display">Parcours</h1>
+    <p class="lead">
+      Élève ingénieur en M1 systèmes embarqués à l'ECE Paris, passé par Thales LAS et l'Institut Pasteur, avec un
+      semestre d'échange à Hanyang University en Corée du Sud.
+    </p>
     <div class="actions">
       <a class="btn btn--solid" href={site.cv}>CV systèmes embarqués</a>
-      <a class="btn" href={site.cvAlt}>CV logiciel &amp; IA</a>
+      <a class="btn" href={site.cvAlt}>CV logiciel et IA</a>
     </div>
   </section>
 
   {blocks.map((b) => (
-    <>
-      <div class="section-head"><h2 class="display">{b.title}</h2></div>
+    <section id={b.id} aria-labelledby={`t-${b.id}`}>
+      <div class="section-head"><h2 id={`t-${b.id}`} class="display">{b.title}</h2></div>
       <ol class="timeline">
         {b.entries.map((e) => (
           <li>
-            <span class="mono muted period">{e.period}</span>
+            <div class="when">
+              <span class="period">{e.period}</span>
+              {e.place && <span class="place">{e.place}</span>}
+            </div>
             <div class="content">
-              <h3>{e.org}{e.place && <span class="muted place"> · {e.place}</span>}</h3>
-              <div class="role">{e.title}</div>
+              <h3 class="display">{e.org}</h3>
+              <p class="role">{e.title}</p>
               <ul>{e.points.map((pt) => <li>{pt}</li>)}</ul>
             </div>
           </li>
         ))}
       </ol>
-    </>
+    </section>
   ))}
 
-  <div class="section-head"><h2 class="display">Compétences</h2></div>
-  <div class="row skills">
-    {skills.map((s) => (
-      <div class="card">
-        <div class="eyebrow">{s.group}</div>
-        <div class="pills">{s.items.map((i) => <span class="pill">{i}</span>)}</div>
-      </div>
-    ))}
+  <section id="competences" aria-labelledby="t-competences">
+    <div class="section-head"><h2 id="t-competences" class="display">Compétences</h2></div>
+    <dl class="skills">
+      {skills.map((s) => (
+        <div>
+          <dt>{s.group}</dt>
+          <dd>{s.items.map((i) => <span class="pill">{i}</span>)}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <div class="duo">
+    <section aria-labelledby="t-langues">
+      <div class="section-head"><h2 id="t-langues" class="display">Langues et permis</h2></div>
+      <dl class="facts">
+        {languages.map((l) => (
+          <div>
+            <dt>{l.name}</dt>
+            <dd>{l.level}</dd>
+          </div>
+        ))}
+        <div>
+          <dt>Permis</dt>
+          <dd>{site.permis}</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-interets">
+      <div class="section-head"><h2 id="t-interets" class="display">Centres d'intérêt</h2></div>
+      <dl class="facts">
+        {interests.map((i) => (
+          <div>
+            <dt>{i.title}</dt>
+            <dd>{i.text}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
   </div>
 
-  <div class="section-head"><h2 class="display">Langues</h2></div>
-  <div class="row">
-    {languages.map((l) => (
-      <div class="card">
-        <div class="display lang">{l.name}</div>
-        <div class="mono muted">{l.level}</div>
-      </div>
-    ))}
-  </div>
+  <section aria-labelledby="t-atouts">
+    <div class="section-head"><h2 id="t-atouts" class="display">Atouts</h2></div>
+    <dl class="facts three">
+      {atouts.map((a) => (
+        <div>
+          <dt>{a.title}</dt>
+          <dd>{a.text}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
 </Base>
 
 <style>
-  .actions { display: flex; gap: 12px; }
+  section[id] { scroll-margin-top: 24px; }
   .timeline { list-style: none; margin: 0; padding: 0; }
   .timeline > li {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
     gap: 8px 40px;
-    padding: 24px 0;
-    border-bottom: 1px solid var(--line-soft);
+    padding: 26px 0;
+    border-bottom: 1px solid var(--rule);
   }
-  .period { flex: 0 0 220px; font-size: 14px; padding-top: 4px; }
-  .content { flex: 1 1 420px; min-width: 0; }
-  h3 { margin: 0; font-size: 18px; font-weight: 600; }
-  .place { font-weight: 400; }
-  .role { font-weight: 500; color: var(--accent); margin-top: 2px; }
+  .timeline > li:first-child { padding-top: 0; }
+  .when { display: flex; flex-direction: column; gap: 2px; font-family: var(--font-display); padding-top: 6px; }
+  .period { font-weight: 600; font-size: 16px; }
+  .place { color: var(--muted); font-size: 15px; }
+  .content { max-width: 72ch; }
+  h3 { margin: 0; font-size: 24px; letter-spacing: -0.02em; }
+  .role { margin: 2px 0 0; font-family: var(--font-display); font-weight: 600; font-size: 17px; color: var(--blue); }
   .content ul { margin: 10px 0 0; padding-left: 1.1em; color: var(--text); }
-  .content li { margin: 4px 0; }
-  .skills { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
-  .pills { display: flex; flex-wrap: wrap; gap: 8px; }
-  .lang { font-size: 18px; }
+  .content li { margin: 5px 0; }
+  .content li::marker { color: var(--blue); }
+
+  .skills { margin: 0; }
+  .skills > div {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 8px 40px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .skills > div:first-child { padding-top: 0; }
+  .skills dt { font-family: var(--font-display); font-weight: 700; font-size: 18px; }
+  .skills dd { margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 56px; }
+  .facts { margin: 0; display: grid; gap: 18px; }
+  .facts.three { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 40px; }
+  .facts dt { font-family: var(--font-display); font-weight: 700; font-size: 19px; }
+  .facts dd { margin: 2px 0 0; color: var(--text); }
+
+  @media (max-width: 860px) {
+    .timeline > li, .skills > div { grid-template-columns: minmax(0, 1fr); }
+    .when { flex-direction: row; flex-wrap: wrap; gap: 0 14px; padding-top: 0; }
+    .duo, .facts.three { grid-template-columns: minmax(0, 1fr); }
+  }
 </style>

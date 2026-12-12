@@ -1,0 +1,55 @@
+---
+import type { CollectionEntry } from "astro:content";
+import ProjectMedia from "./ProjectMedia.astro";
+import StatusTag from "./StatusTag.astro";
+
+interface Props {
+  project: CollectionEntry<"projets">;
+}
+
+const { project: p } = Astro.props;
+const href = `/projets/${p.id}/`;
+---
+
+<li class="prow">
+  <ProjectMedia project={p} class="thumb" widths={[320, 480]} sizes="(min-width: 700px) 240px, 100vw" />
+  <div class="r-body">
+    <h3 class="display"><a href={href}>{p.data.title}</a></h3>
+    <p>{p.data.summary}</p>
+  </div>
+  <div class="r-meta">
+    <span class="label">{p.data.category}</span>
+    {p.data.period && <span class="label">{p.data.period}</span>}
+    <StatusTag status={p.data.status} label={p.data.statusLabel} />
+  </div>
+</li>
+
+<style>
+  .prow {
+    position: relative;
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr) 200px;
+    gap: 8px 28px;
+    align-items: start;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .prow :global(.thumb) { aspect-ratio: 4 / 3; min-height: 0; border: 1px solid var(--rule); }
+  .prow :global(.ph.thumb) { font-size: 13px; }
+  h3 { margin: 0 0 6px; font-size: 23px; }
+  h3 a { color: var(--ink); text-decoration: none; }
+  /* toute la ligne est cliquable */
+  h3 a::after { content: ""; position: absolute; inset: 0; }
+  .prow:hover h3 a { color: var(--blue); }
+  .prow:hover :global(.thumb) { border-color: var(--blue); }
+  p { margin: 0; color: var(--text); font-size: 16px; line-height: 1.6; }
+  .r-meta { display: flex; flex-direction: column; gap: 4px; padding-top: 4px; }
+  @media (max-width: 900px) {
+    .prow { grid-template-columns: 160px minmax(0, 1fr); }
+    .r-meta { grid-column: 2; flex-direction: row; flex-wrap: wrap; gap: 4px 16px; padding-top: 0; }
+  }
+  @media (max-width: 560px) {
+    .prow { grid-template-columns: minmax(0, 1fr); }
+    .r-meta { grid-column: 1; }
+  }
+</style>

@@ -5,8 +5,8 @@ summary: Un rover piloté par une télécommande que nous avons conçue, avec un
 status: en-cours
 statusLabel: Semestre 2 à venir
 role: Membre d'une équipe de 4
-period: Septembre 2026 → aujourd'hui
-context: Projet technique ING4 Systèmes embarqués · ECE Paris
+period: Septembre 2026 – aujourd'hui
+context: Projet technique ING4 Systèmes embarqués, ECE Paris
 order: 10
 kind: etudes
 category: Robotique
