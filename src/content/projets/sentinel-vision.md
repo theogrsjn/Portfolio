@@ -1,11 +1,10 @@
 ---
 title: Sentinel Vision
-eyebrow: Vision par ordinateur · IA · en cours
+eyebrow: Vision par ordinateur · IA · 2026
 summary: "Détection automatique d'événements anormaux sur des flux de vidéosurveillance multi-caméras : détection, suivi et ré-identification des personnes et des véhicules, jusqu'à un logiciel temps réel."
-status: en-cours
-statusLabel: En cours
+status: termine
 role: Membre d'une équipe de 6
-period: Septembre 2026 → aujourd'hui
+period: Septembre → décembre 2026
 context: Projet pluridisciplinaire en équipe (PPE) · ING4 · ECE Paris
 order: 9
 kind: etudes
@@ -57,6 +56,6 @@ Le logiciel de démonstration, écrit en Python avec **PySide6**, analyse jusqu'
 
 - **Détection** : 0,587 de mAP50-95 sur le test commun de l'équipe, à 0,006 du meilleur modèle testé avec **2,6 fois moins de paramètres**, en 7,7 ms par image.
 - **Suivi** : HOTA de 54 à 55 sur les séquences MOT de référence.
-- **Point faible identifié** : l'association entre caméras reste à améliorer, et la détection des pics de foule n'est pas encore réalisée.
+- **Limites** : l'association entre caméras reste le point faible, et la détection des pics de foule n'a pas été réalisée dans le temps du projet.
 
 <!-- À préciser : ta part exacte dans l'équipe (détecteur, suivi, ré-identification, logiciel, rapport). -->
