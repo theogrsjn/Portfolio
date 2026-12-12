@@ -1,0 +1,3 @@
+Fichiers proposés au téléchargement sur le site (non versionnés dans Git).
+Déposer ici SentinelVision.exe sur le serveur avant `docker compose up -d --build`.
+Après chaque nouvelle version, mettre à jour la taille et l'empreinte SHA-256 dans src/content/projets/sentinel-vision.md (sha256sum SentinelVision.exe).

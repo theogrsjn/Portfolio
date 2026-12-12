@@ -34,6 +34,12 @@ scp TheoGROSJEAN-CV-*.pdf serveur:/chemin/vers/Portfolio/public/cv/
 docker compose up -d --build
 ```
 
+### Fichiers à télécharger
+
+Les exécutables proposés sur le site (`public/downloads/SentinelVision.exe`) ne sont pas versionnés non plus.
+Les copier sur le serveur dans `public/downloads/`, puis reconstruire. À chaque nouvelle version, mettre à jour la taille
+et l'empreinte dans le champ `download` du projet (`sha256sum SentinelVision.exe`).
+
 ## Où modifier le contenu
 
 | Quoi | Où |

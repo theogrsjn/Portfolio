@@ -6,3 +6,6 @@ dist/
 
 # CV : contient des données personnelles, déposé directement sur le serveur (voir README)
 public/cv/*.pdf
+
+# Exécutables proposés au téléchargement : déposés directement sur le serveur (voir README)
+public/downloads/*.exe

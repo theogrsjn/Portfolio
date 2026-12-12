@@ -14,6 +14,12 @@ cover: "[Capture : le logiciel Sentinel Vision en fonctionnement]"
 image: ../../assets/projets/sentinel-leviers-map.png
 imageAlt: "Graphique des trois leviers qui portent la précision du détecteur (mAP50-95) de 0,536 à 0,587 : jeux de données externes, résolution 1280 px et modèle YOLO26m"
 imageFit: contain
+download:
+  href: /downloads/SentinelVision.exe
+  label: Télécharger pour Windows
+  size: 10,9 Mo
+  requirements: Windows 64 bits, connexion internet (l'analyse tourne sur mes serveurs)
+  sha256: 4cade7eadf5d8819ed5db4e1ceb596f57767ddec1ba59e903374ccec5d124281
 facts:
   - { value: "12 000+", label: "images ré-annotées par l'équipe" }
   - { value: "0,587", label: "mAP50-95 du détecteur sur le test commun" }
@@ -51,6 +57,10 @@ Le logiciel de démonstration, écrit en Python avec **PySide6**, analyse jusqu'
 - **Zones et événements** : lignes de comptage, zones interdites, stationnement prolongé, maraudage, affluence, véhicule déjà vu, perte de flux.
 - **Alertes graduées** orange ou rouge, avec capture et description lisible de l'événement.
 - **Historique des véhicules** : photo la plus nette, durée, sens, couleur, vitesse, et tous les passages d'un même véhicule.
+
+## Une version que l'on peut essayer
+
+Le logiciel est désormais distribué sous forme d'un **client léger pour Windows** (10,9 Mo) : l'interface tourne sur le PC, tandis que les modèles de détection, de suivi et de ré-identification s'exécutent sur **mes serveurs**, qui renvoient les résultats en temps réel. Plus besoin d'installer les modèles ni d'avoir une carte graphique pour l'essayer.
 
 ## Les résultats
 

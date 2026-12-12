@@ -43,6 +43,16 @@ const { Content } = await render(project);
           <dt class="mono muted">Technologies</dt>
           <dd class="pills">{d.stack.map((s) => <span class="pill">{s}</span>)}</dd>
         </div>
+        {d.download && (
+          <div class="download">
+            <dt class="mono muted">Télécharger</dt>
+            <dd>
+              <a class="btn btn--solid btn--sm" href={d.download.href} download>{d.download.label}</a>
+              <p class="dl-meta">{d.download.size}{d.download.requirements && ` · ${d.download.requirements}`}</p>
+              {d.download.sha256 && <p class="dl-hash" title="Empreinte SHA-256 pour vérifier le fichier">SHA-256 : {d.download.sha256}</p>}
+            </dd>
+          </div>
+        )}
         {d.links && (
           <div>
             <dt class="mono muted">Liens</dt>
@@ -118,6 +128,9 @@ const { Content } = await render(project);
   .pills { display: flex; flex-wrap: wrap; gap: 6px; }
   .pills .pill { font-size: 13px; padding: 3px 10px; }
   .links { display: flex; flex-direction: column; gap: 4px; }
+  .download dd { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+  .dl-meta { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.4; }
+  .dl-hash { margin: 0; font-family: var(--font-mono); font-size: 11px; color: var(--muted); overflow-wrap: anywhere; line-height: 1.4; }
 
   .facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr)); }
   .fact { font-size: 28px; line-height: 1.1; }

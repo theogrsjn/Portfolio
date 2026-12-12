@@ -38,6 +38,16 @@ const projets = defineCollection({
         .array(z.object({ name: z.string(), desc: z.string(), url: z.url().optional() }))
         .optional(),
       links: z.array(z.object({ label: z.string(), url: z.url() })).optional(),
+      // fichier à télécharger, déposé dans public/downloads sur le serveur (hors de Git)
+      download: z
+        .object({
+          href: z.string(),
+          label: z.string(),
+          size: z.string(),
+          requirements: z.string().optional(),
+          sha256: z.string().regex(/^[a-f0-9]{64}$/).optional(),
+        })
+        .optional(),
     }),
 });
 
