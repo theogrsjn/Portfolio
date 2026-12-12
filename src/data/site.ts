@@ -6,10 +6,12 @@ export const site = {
   url: "https://theogrsjn.fr",
   title: "Théo Grosjean · Étudiant ingénieur en systèmes embarqués",
   description:
-    "Portfolio de Théo Grosjean, étudiant ingénieur en systèmes embarqués à l'ECE Paris : électronique, code embarqué, applications web et infrastructure auto-hébergée.",
+    "Portfolio de Théo Grosjean, étudiant ingénieur en systèmes embarqués à l'ECE Paris : électronique, code embarqué, vision par ordinateur, applications web et infrastructure auto-hébergée.",
   email: "contact@theogrsjn.fr",
   linkedin: "https://www.linkedin.com/in/theogrsjn/",
-  cv: "/cv/TheoGROSJEAN_CV.pdf",
+  // CV principal (systèmes embarqués) et variante logiciel / IA, déposés dans public/cv sur le serveur
+  cv: "/cv/TheoGROSJEAN-CV-Embarque.pdf",
+  cvAlt: "/cv/TheoGROSJEAN-CV-Logiciel-IA.pdf",
   location: "Paris et périphérie",
   availability: {
     short: "Stage dès avril 2027",
@@ -35,7 +37,8 @@ export const stats = [
 
 export const domains = [
   { title: "Électronique", text: "Schémas et routage de PCB sous KiCad, prototypage et fabrication au FabLab." },
-  { title: "Embarqué", text: "C/C++ sur ESP32, ATmega et ATtiny, FPGA en VHDL, capteurs et communication sans fil." },
+  { title: "Embarqué", text: "C/C++ sur ESP32, PIC18F, ATmega et ATtiny, bus UART/SPI/I2C/USB, FPGA en VHDL." },
+  { title: "Vision & IA", text: "Détection et suivi d'objets avec YOLO, ré-identification, PyTorch : des données annotées au logiciel temps réel." },
   { title: "Logiciel", text: "Applications web full-stack, extensions navigateur, service d'identité OAuth2/OIDC." },
   { title: "Infrastructure", text: "Linux, Docker, Proxmox et Ansible : j'héberge et supervise mes propres services." },
 ];
@@ -73,7 +76,7 @@ export const experience: Entry[] = [
   {
     period: "Janv. 2026 → fév. 2026",
     title: "Stagiaire annotation d'images",
-    org: "Thales",
+    org: "Thales LAS",
     place: "Élancourt",
     points: [
       "Service de Traitement d'Images, département Techniques Optroniques.",
@@ -93,7 +96,7 @@ export const experience: Entry[] = [
     ],
   },
   {
-    period: "Sept. 2024 → sept. 2026",
+    period: "Sept. 2024 → juil. 2026",
     title: "Assistant de TP",
     org: "ECE Paris",
     place: "Paris",
@@ -131,7 +134,7 @@ export const education: Entry[] = [
     place: "Paris",
     points: [
       "2 ans de classe préparatoire intégrée puis 3 ans de spécialisation. Actuellement en ING4 SE (M1).",
-      "Projets : rover ECEPILOT, Fruit Ninja sur FPGA, robot DrawBot PID, clone LinkedIn, simulation de réseaux trophiques, jeu ECECooked, mini-console ATTiny.",
+      "Projets : vidéosurveillance intelligente Sentinel Vision, rover ECEPILOT, caisse PIC-MARKET, Fruit Ninja sur FPGA, robot DrawBot PID, clone LinkedIn, simulation de réseaux trophiques, jeu ECECooked, mini-console ATtiny.",
     ],
   },
   {
@@ -141,13 +144,15 @@ export const education: Entry[] = [
     place: "Ansan, Corée du Sud",
     points: [
       "Machine learning, vision par ordinateur, programmation système (Linux, C, C++), gestion de projet.",
+      "Projet : détection d'anomalies thermiques sur images infrarouges, modèle maison comparé à Ultralytics YOLO (PyTorch).",
     ],
   },
 ];
 
 export const skills = [
   { group: "Électronique & fabrication", items: ["KiCad", "Routage PCB/PCBA", "OnShape", "SolidWorks", "Bambu Studio", "Cura", "Découpe laser Trotec"] },
-  { group: "Systèmes embarqués", items: ["C/C++", "ESP32", "ATmega328P", "ATTiny", "Raspberry Pi", "FPGA (VHDL, Quartus)"] },
+  { group: "Systèmes embarqués", items: ["C/C++", "ESP32", "PIC18F (C/XC8)", "ATmega328P", "ATtiny85", "Raspberry Pi", "UART/SPI/I2C/USB HID", "FPGA (VHDL, Quartus)"] },
+  { group: "Vision & IA", items: ["Python", "PyTorch", "Ultralytics YOLO", "BoT-SORT", "PySide6 (Qt)", "Google Colab"] },
   { group: "Programmation & web", items: ["Python", "JavaScript", "Node.js", "React", "PHP", "SQL", "HTML/CSS"] },
   { group: "Systèmes & infra", items: ["Linux (RHEL, Ubuntu)", "Docker", "Proxmox", "Ansible", "VMware", "Cloudflare", "Tailscale", "WireGuard", "Grafana"] },
   { group: "Bases de données", items: ["PostgreSQL", "MySQL"] },

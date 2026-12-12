@@ -26,11 +26,11 @@ Mise à jour du site : `git pull && docker compose up -d --build`.
 
 ### CV
 
-Le CV (`public/cv/TheoGROSJEAN_CV.pdf`) n'est pas versionné, car il contient des données personnelles et le dépôt est public.
+Les CV (`public/cv/TheoGROSJEAN-CV-Embarque.pdf` et `public/cv/TheoGROSJEAN-CV-Logiciel-IA.pdf`) ne sont pas versionnés, car il contient des données personnelles et le dépôt est public.
 Avant le premier build, et à chaque nouvelle version du CV, le copier sur le serveur :
 
 ```bash
-scp TheoGROSJEAN_CV.pdf serveur:/chemin/vers/Portfolio/public/cv/
+scp TheoGROSJEAN-CV-*.pdf serveur:/chemin/vers/Portfolio/public/cv/
 docker compose up -d --build
 ```
 
@@ -41,7 +41,7 @@ docker compose up -d --build
 | Nom, email, disponibilité, chiffres clés, parcours, compétences | `src/data/site.ts` |
 | Pages projet (texte, chiffres, technos) | `src/content/projets/*.md` |
 | Couleurs et typographie (thèmes clair et sombre) | `src/styles/global.css` |
-| CV téléchargeable | `public/cv/TheoGROSJEAN_CV.pdf` |
+| CV téléchargeables | `public/cv/TheoGROSJEAN-CV-Embarque.pdf`, `public/cv/TheoGROSJEAN-CV-Logiciel-IA.pdf` |
 
 Ajouter un projet revient à ajouter un fichier `.md` dans `src/content/projets/` :
 `kind: personnel` ou `kind: etudes` choisit la section de la page Projets, et `featured: true` l'affiche aussi sur l'accueil.
