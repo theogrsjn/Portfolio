@@ -1,39 +1,38 @@
 /*
   Direction « cartouche » : le site emprunte au dessin technique.
-  Papier bleuté, encre marine, un bleu électrique pour l'action.
-  Titres en Familjen Grotesk, texte courant en Literata.
+  Fond blanc, encre noire, un bleu Klein pour l'action.
+  Une seule famille : Schibsted Grotesk.
   Le cartouche (bloc-titre des plans) est le seul élément démonstratif ;
   tout le reste reste sobre.
 */
 :root {
-  --paper: #f3f5f9;
+  --paper: #ffffff;
   --surface: #ffffff;
-  --ink: #0b1633;
-  --text: #2f3a55;
-  --muted: #5b6781;
-  --rule: #cbd3e1;
-  --rule-strong: #0b1633;
-  --grid: rgb(35 66 255 / 0.07);
-  --blue: #2342ff;
-  --blue-hover: #1529c7;
+  --ink: #161616;
+  --text: #393939;
+  --muted: #6f6f6f;
+  --rule: #e0e0e0;
+  --rule-strong: #161616;
+  --blue: #002fa7;
+  --blue-hover: #001f73;
   --on-blue: #ffffff;
-  --blue-wash: #e6eaff;
+  --blue-wash: #f4f4f4;
   --render-bg: #ffffff;
-  --ph-a: #e3e8f1;
-  --ph-b: #ebeff6;
+  --ph-a: #ececec;
+  --ph-b: #f4f4f4;
   --progress: #b45309;
   --done: #15803d;
-  --header-bg: rgb(243 245 249 / 0.9);
+  --header-bg: rgb(255 255 255 / 0.92);
 
-  --font-display: "Familjen Grotesk Variable", "Familjen Grotesk", "Helvetica Neue", Arial, sans-serif;
-  --font-body: "Literata Variable", "Literata", Georgia, serif;
+  --font-display: "Schibsted Grotesk Variable", "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-body: var(--font-display);
 
   --fs-hero: clamp(44px, 7vw, 92px);
   --fs-h1: clamp(34px, 4.6vw, 54px);
   --fs-h2: clamp(24px, 2.6vw, 32px);
   --fs-h3: 21px;
   --fs-lead: clamp(18px, 1.6vw, 20px);
-  --fs-body: 17px;
+  --fs-body: 16.5px;
   --fs-small: 15px;
   --fs-label: 13px;
 
@@ -45,44 +44,42 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --paper: #0a1124;
-    --surface: #101a34;
-    --ink: #e9edf7;
-    --text: #bcc5da;
-    --muted: #8d98b3;
-    --rule: #25324f;
-    --rule-strong: #c9d2e6;
-    --grid: rgb(125 147 255 / 0.08);
-    --blue: #7d93ff;
-    --blue-hover: #a9b7ff;
-    --on-blue: #0a1124;
-    --blue-wash: #18245a;
-    --ph-a: #141f3c;
-    --ph-b: #18244a;
+    --paper: #1c1c1c;
+    --surface: #262626;
+    --ink: #f4f4f4;
+    --text: #c6c6c6;
+    --muted: #a0a0a0;
+    --rule: #393939;
+    --rule-strong: #f4f4f4;
+    --blue: #8ca4ff;
+    --blue-hover: #b3c3ff;
+    --on-blue: #161616;
+    --blue-wash: #2c2c2c;
+    --ph-a: #2a2a2a;
+    --ph-b: #303030;
     --progress: #f2b45c;
     --done: #6fd394;
-    --header-bg: rgb(10 17 36 / 0.9);
+    --header-bg: rgb(28 28 28 / 0.92);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --paper: #0a1124;
-  --surface: #101a34;
-  --ink: #e9edf7;
-  --text: #bcc5da;
-  --muted: #8d98b3;
-  --rule: #25324f;
-  --rule-strong: #c9d2e6;
-  --grid: rgb(125 147 255 / 0.08);
-  --blue: #7d93ff;
-  --blue-hover: #a9b7ff;
-  --on-blue: #0a1124;
-  --blue-wash: #18245a;
-  --ph-a: #141f3c;
-  --ph-b: #18244a;
+  --paper: #1c1c1c;
+  --surface: #262626;
+  --ink: #f4f4f4;
+  --text: #c6c6c6;
+  --muted: #a0a0a0;
+  --rule: #393939;
+  --rule-strong: #f4f4f4;
+  --blue: #8ca4ff;
+  --blue-hover: #b3c3ff;
+  --on-blue: #161616;
+  --blue-wash: #2c2c2c;
+  --ph-a: #2a2a2a;
+  --ph-b: #303030;
   --progress: #f2b45c;
   --done: #6fd394;
-  --header-bg: rgb(10 17 36 / 0.9);
+  --header-bg: rgb(28 28 28 / 0.92);
   color-scheme: dark;
 }
 
@@ -94,7 +91,7 @@ body {
   color: var(--ink);
   font-family: var(--font-body);
   font-size: var(--fs-body);
-  line-height: 1.7;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
 img { max-width: 100%; height: auto; display: block; }
