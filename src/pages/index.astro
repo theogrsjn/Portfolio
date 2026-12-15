@@ -60,16 +60,13 @@ const revision = new Intl.DateTimeFormat("fr-FR", { month: "long", year: "numeri
     </div>
   </section>
 
-  <section aria-labelledby="chiffres">
-    <h2 id="chiffres" class="sr-only">Quelques chiffres</h2>
-    <dl class="figures">
+  <section aria-labelledby="reperes">
+    <h2 id="reperes" class="sr-only">Quelques repères</h2>
+    <ul class="figures">
       {stats.map((s) => (
-        <div>
-          <dt class="display">{s.value}</dt>
-          <dd>{s.label}</dd>
-        </div>
+        <li><strong>{s.value}</strong> {s.label}</li>
       ))}
-    </dl>
+    </ul>
   </section>
 
   <section aria-labelledby="projets">
@@ -123,18 +120,6 @@ const revision = new Intl.DateTimeFormat("fr-FR", { month: "long", year: "numeri
     position: relative;
     padding: clamp(36px, 6vw, 80px) 0 clamp(8px, 2vw, 24px);
   }
-  .hero::before {
-    content: "";
-    position: absolute;
-    inset: 0 calc(-1 * var(--gutter));
-    z-index: -1;
-    background-image:
-      linear-gradient(var(--grid) 1px, transparent 1px),
-      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-    background-size: 24px 24px;
-    mask-image: linear-gradient(to bottom, #000 55%, transparent);
-    -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
-  }
   .cartouche {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -181,16 +166,15 @@ const revision = new Intl.DateTimeFormat("fr-FR", { month: "long", year: "numeri
 
   /* Chiffres */
   .figures {
+    list-style: none;
+    margin: clamp(40px, 5vw, 64px) 0 0;
+    padding: 0;
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0;
-    margin: clamp(48px, 6vw, 80px) 0 0;
-    border-top: 2px solid var(--rule-strong);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 40px;
   }
-  .figures > div { padding: 18px 20px 4px 0; }
-  .figures > div + div { padding-left: 20px; border-left: 1px solid var(--rule); }
-  .figures dt { font-size: clamp(36px, 4vw, 52px); color: var(--blue); }
-  .figures dd { margin: 8px 0 0; font-size: 15px; line-height: 1.5; color: var(--text); }
+  .figures li { padding: 12px 0; border-top: 1px solid var(--rule); color: var(--text); }
+  .figures strong { font-family: var(--font-display); font-weight: 700; color: var(--ink); }
 
   /* Projets phares : grille de deux */
   .picks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(36px, 4vw, 56px) clamp(24px, 3vw, 40px); }
@@ -213,9 +197,8 @@ const revision = new Intl.DateTimeFormat("fr-FR", { month: "long", year: "numeri
     align-items: center;
     justify-content: space-between;
     gap: 20px 40px;
-    padding: clamp(24px, 3.5vw, 40px);
-    border: 2px solid var(--rule-strong);
-    background: var(--blue-wash);
+    padding-top: 28px;
+    border-top: 2px solid var(--rule-strong);
   }
   .cta > div:first-child { flex: 1 1 460px; min-width: 0; }
   .cta h2 { margin: 0 0 8px; font-size: var(--fs-h2); }
@@ -223,8 +206,6 @@ const revision = new Intl.DateTimeFormat("fr-FR", { month: "long", year: "numeri
   .cta-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
   @media (max-width: 900px) {
-    .figures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .figures > div:nth-child(3) { padding-left: 0; border-left: 0; }
     .picks { grid-template-columns: minmax(0, 1fr); }
   }
   @media (max-width: 760px) {
@@ -236,6 +217,5 @@ const revision = new Intl.DateTimeFormat("fr-FR", { month: "long", year: "numeri
   }
   @media (max-width: 560px) {
     .figures { grid-template-columns: minmax(0, 1fr); }
-    .figures > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); }
   }
 </style>
